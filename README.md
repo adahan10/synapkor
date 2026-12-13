@@ -1,0 +1,74 @@
+# Synapkor
+
+**Try the job before you choose it.** *Synapkor* means "try the job" in Kyrgyz.
+
+Synapkor is a free career-exploration site for school and university students. Students spend a five-day "first week" in a career: a manager at a made-up local company sends one task a day, gives feedback, and on Friday the student gets a certificate. The site is in **English and Russian**, set in **Kyrgyzstan**.
+
+**Synapkor** — бесплатный сайт, где школьники и студенты могут неделю «поработать» в профессии, прежде чем её выбрать. Английский и русский языки.
+
+## Careers
+
+28 careers in six groups:
+
+| Group | Careers |
+|---|---|
+| Technology | Web developer, Data analyst, Mobile developer, Cyber security |
+| Health (drafts) | Doctor, Nurse |
+| Business and finance | Marketer, Accountant, Lawyer, Bank analyst, Sales manager, Logistics manager, Startup founder |
+| Creative | Product designer, Graphic designer, Video editor, Architect, Journalist |
+| People | Teacher, HR manager, Translator, Customer support |
+| Hands-on and outdoors | Civil engineer, Tour guide, Cook, Event manager, Electrician, Agronomist |
+
+Each week has five kinds of task: multiple choice (including visual choices), putting steps in order, calculations, short written replies (with a model answer to compare against), and a live CSS editor for the web developer week.
+
+## Run it
+
+It's a static site with no build step and no dependencies:
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Progress is saved in the browser's `localStorage`.
+
+## Files
+
+- `index.html`: the page, styles, the five original careers and the trial engine
+- `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
+- `img/`: one photo per career (AI-generated, documentary style)
+
+## Add a career
+
+Add an entry to `M` in `careers.js`, then add its key to `MORE_ORDER`. Every text is a pair: `["English", "Русский"]`.
+
+```js
+pilot:{img:'pilot',cat:'hands',co:'Ala-Too Air',about:["airline","авиакомпания"],
+  role:["Junior pilot","Младший пилот"],tab:["Pilot","Пилот"],mgr:["Name, captain","Имя, капитан"],
+  days:[ /* four tasks, then FIN */ ]}
+```
+
+Task types:
+
+- `choice`: `o` (options), `a` (index of the right one), `ok`, `no`
+- `order`: `items` listed in the correct order (the page shuffles them)
+- `number`: `a` (the answer), `unit`, optional `pre` (an HTML table)
+- `write`: `min` (words), optional `need` / `bad` as `[regex, message]`, `ok`
+
+Add `level`, `skills` and, for written tasks, a `model` answer in `EXTRA`. Add a 1200×896 JPEG to `img/`.
+
+**Medical and safety careers** must be reviewed by a working professional before they lose the "draft" or safety note. Please say in your pull request who reviewed the content.
+
+## Contributing
+
+Pull requests are welcome, especially:
+
+- new careers, with tasks checked by someone who does that job
+- fixes to the Russian text from native speakers
+- reviews of the doctor and nurse weeks by medical professionals
+- accessibility and mobile fixes
+
+Please open an issue first for big changes.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). All companies and people in the trials are fictional.
