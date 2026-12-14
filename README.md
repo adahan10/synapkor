@@ -21,6 +21,12 @@ Synapkor is a free career-exploration site for school and university students. S
 
 Each week has five kinds of task: multiple choice (including visual choices), putting steps in order, calculations, short written replies (with a model answer to compare against), and a live CSS editor for the web developer week.
 
+## Guidance
+
+- **Interests test**: 18 quick questions based on the RIASEC (Holland) model. Students get a profile (for example "Thinker + Organiser"), written feedback on their strengths, their three best-matching careers and where to study for the top one. It's for exploring careers, not a psychological diagnosis.
+- **End-of-week feedback**: how many tasks were right first time, an "enjoyed it?" rating from 1 to 5, and advice that combines the two (and the test result, if taken).
+- **Where to study**: for each career, the relevant field and universities in Kyrgyzstan that teach it, with a reminder that entry is through the national test (ORT) and that details change every year.
+
 ## Run it
 
 It's a static site with no build step and no dependencies:
@@ -35,6 +41,7 @@ Then open http://localhost:8000. Progress is saved in the browser's `localStorag
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
+- `guidance.js`: interests test questions, career-to-interest codes and the universities list
 - `img/`: one photo per career (AI-generated, documentary style)
 
 ## Add a career
