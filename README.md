@@ -23,7 +23,7 @@ Each week has five kinds of task: multiple choice (including visual choices), pu
 
 ## Guidance
 
-- **Interests test**: 18 quick questions based on the RIASEC (Holland) model. Students get a profile (for example "Thinker + Organiser"), written feedback on their strengths, their three best-matching careers and where to study for the top one. It's for exploring careers, not a psychological diagnosis.
+- **Career test** (about 7 minutes, 4 parts, every answer on a 5-point scale): 30 concrete activities rated from "Strongly dislike" to "Strongly like" (RIASEC / Holland model, in the style of the O*NET Interest Profiler), 6 work values, 4 work-style preferences, and favourite school subjects. It starts with honesty instructions and warns when answers are all alike or mostly "Not sure". Results: a 3-letter interest code, written feedback on strengths, the top 5 careers with a match % and the reasons each one fits, where to study, next steps and a "copy my results" button. It's for exploring careers, not a psychological diagnosis.
 - **End-of-week feedback**: how many tasks were right first time, an "enjoyed it?" rating from 1 to 5, and advice that combines the two (and the test result, if taken).
 - **Where to study**: for each career, the relevant field and universities in Kyrgyzstan that teach it, with a reminder that entry is through the national test (ORT) and that details change every year.
 
