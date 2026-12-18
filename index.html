@@ -42,9 +42,7 @@ nav .navend{margin-left:auto;display:flex;gap:10px;align-items:center}
 @media(max-width:860px){nav .links{display:none}}
 @media(max-width:420px){nav .navend .btn{padding:0 14px}}
 
-.aud{display:flex;gap:6px;justify-content:center;padding:14px 16px 0;flex-wrap:wrap}
-.aud a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 16px;border-radius:999px;color:var(--mute)}
-.aud a.on{background:var(--blue2);color:var(--blue)}
+[hidden]{display:none!important}
 
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -296,30 +294,21 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <div class="links">
     <a href="#careers" data-ru="Профессии">Careers</a>
     <a href="#test" data-ru="Профтест">Career test</a>
-    <a href="#me" data-ru="Мой прогресс">My progress</a>
-    <a href="#how" data-ru="Как это работает">How it works</a>
-    <a href="#schools" data-ru="Школам">For schools</a>
-    <a href="#schools" data-ru="Компаниям">For companies</a>
+    <a href="#me" class="melink" data-ru="Мой прогресс">My progress</a>
   </div>
   <div class="navend">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
-    <a class="btn" href="#trial" data-ru="Начать">Start free</a>
+    <a class="btn" href="#careers" data-ru="Начать">Start free</a>
   </div>
 </div></nav>
 
-<div class="aud" id="top">
-  <a class="on" href="#top" data-ru="Студентам">For students</a>
-  <a href="#schools" data-ru="Школам">For schools</a>
-  <a href="#schools" data-ru="Компаниям">For companies</a>
-</div>
-
-<header class="band hero" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap">
+<header class="band hero" id="top" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap">
   <div>
     <h1 data-ru="Поработайте неделю в профессии, прежде чем учиться ей годами">Spend a week in the job before you spend years studying for it</h1>
     <p class="lead" data-ru="Выберите одну из 28 профессий — от программиста и врача до юриста, учителя и гида. Руководитель присылает задания, проверяет вашу работу и честно говорит, как всё прошло.">Pick one of 28 careers, from programmer and doctor to lawyer, teacher and tour guide. A manager sends you tasks, reviews your work and tells you honestly how it went.</p>
     <div class="cta">
-      <a class="btn hot" href="#trial" data-ru="Начать бесплатную неделю">Start a free week</a>
-      <a class="btn alt" href="#test" data-ru="Пройти профтест">Take the career test</a>
+      <a class="btn hot" href="#careers" data-ru="Я знаю, что мне интересно: выбрать профессию">I know what I like: pick a career</a>
+      <a class="btn alt" href="#test" data-ru="Не уверены? Пройдите профтест за 7 минут">Not sure? Take the 7-minute test</a>
     </div>
     <ul class="facts">
       <li data-ru="Бесплатно для студентов">Free for students</li>
@@ -338,6 +327,49 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
       </ul></div>
   </div>
 </div></header>
+
+
+
+
+
+
+
+<section class="band" id="careers"><div class="wrap">
+  <h2 data-ru="Профессии, которые можно попробовать">Careers you can try</h2>
+  <p class="lead" data-ru="28 профессий, которые студенты выбирают чаще всего. У каждой своя компания, руководитель, пять дней заданий и навыки, которые вы отработаете. Недели врача и медсестры — черновики, пока их не проверят медики.">28 careers students choose most often. Each has its own company, manager, five days of tasks and the skills you'll practise. The doctor and nurse weeks are drafts until medical professionals review them.</p>
+  <label class="search"><span class="vh" data-ru="Поиск профессии">Search careers</span><input type="search" id="csearch" autocomplete="off" placeholder="Search: doctor, design, finance…" data-ru-ph="Поиск: врач, дизайн, финансы…"></label>
+  <div class="filters" id="filters" role="group" aria-label="Category"></div>
+  <div class="cards" id="cards"></div>
+  <p class="note" style="margin-top:14px" data-ru="Компании и люди в пробных неделях вымышлены, они нужны для практики.">Companies and people in the trials are made up for practice.</p>
+</div></section>
+
+<section class="band trial" id="trial"><div class="wrap">
+  <h2 data-ru="Попробуйте неделю прямо сейчас">Try a week right now</h2>
+  <p class="lead" data-ru="Выберите профессию. Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Pick a career. Your progress stays in this browser, so you can come back tomorrow.</p>
+  <label class="pick"><span data-ru="Профессия">Career</span><select id="ctabs"></select></label>
+  <div class="app">
+    <aside class="side">
+      <div class="co" id="sco"></div>
+      <h3 id="srole"></h3>
+      <div style="font-size:14px;opacity:.85" id="ptext"></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div class="dlist" id="dlist"></div>
+    </aside>
+    <div class="main" id="day"></div>
+  </div>
+</div></section>
+
+<section class="band test" id="test"><div class="wrap">
+  <h2 data-ru="Найдите своё направление">Find your field</h2>
+  <p class="lead" data-ru="Не знаете, с чего начать? 4 короткие части: интересы, ценности, стиль работы и любимые предметы. Около 7 минут. Отвечайте честно, и мы покажем ваши сильные стороны, 5 подходящих профессий и где им учиться.">Not sure where to start? 4 short parts: interests, values, work style and favourite subjects. About 7 minutes. Answer honestly and we'll show your strengths, your 5 best-fitting careers and where to study them.</p>
+  <div id="quiz"></div>
+</div></section>
+
+<section class="band me" id="me" hidden><div class="wrap">
+  <h2 data-ru="Мой прогресс">My progress</h2>
+  <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
+  <div id="mine"></div>
+</div></section>
 
 <div class="stats"><div class="wrap">
   <div><b>28</b><span data-ru="профессий в 6 группах">careers in 6 groups</span></div>
@@ -358,43 +390,6 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
       <div class="mini"><div class="who"><span class="av">A</span><span data-ru="«Понятно и дружелюбно. Это половина работы.»">"Clear and friendly. That's half of this job."</span></div></div></div>
     <div class="step"><span class="n" data-ru="Шаг 4">Step 4</span><h3 data-ru="Решайте уверенно">Decide with confidence</h3><p data-ru="Пройдите неделю, получите сертификат и поймите, ваша ли это работа.">Finish the week, get a certificate, and know if this job is for you.</p>
       <div class="mini"><div class="mcert"><span style="font-size:13px;opacity:.85" data-ru="Пробная неделя пройдена">Trial completed</span><b data-ru="Младший веб-разработчик">Junior web developer</b></div></div></div>
-  </div>
-</div></section>
-
-<section class="band test" id="test"><div class="wrap">
-  <h2 data-ru="Найдите своё направление">Find your field</h2>
-  <p class="lead" data-ru="Не знаете, с чего начать? 4 короткие части: интересы, ценности, стиль работы и любимые предметы. Около 7 минут. Отвечайте честно, и мы покажем ваши сильные стороны, 5 подходящих профессий и где им учиться.">Not sure where to start? 4 short parts: interests, values, work style and favourite subjects. About 7 minutes. Answer honestly and we'll show your strengths, your 5 best-fitting careers and where to study them.</p>
-  <div id="quiz"></div>
-</div></section>
-
-<section class="band" id="careers"><div class="wrap">
-  <h2 data-ru="Профессии, которые можно попробовать">Careers you can try</h2>
-  <p class="lead" data-ru="28 профессий, которые студенты выбирают чаще всего. У каждой своя компания, руководитель, пять дней заданий и навыки, которые вы отработаете. Недели врача и медсестры — черновики, пока их не проверят медики.">28 careers students choose most often. Each has its own company, manager, five days of tasks and the skills you'll practise. The doctor and nurse weeks are drafts until medical professionals review them.</p>
-  <label class="search"><span class="vh" data-ru="Поиск профессии">Search careers</span><input type="search" id="csearch" autocomplete="off" placeholder="Search: doctor, design, finance…" data-ru-ph="Поиск: врач, дизайн, финансы…"></label>
-  <div class="filters" id="filters" role="group" aria-label="Category"></div>
-  <div class="cards" id="cards"></div>
-  <p class="note" style="margin-top:14px" data-ru="Компании и люди в пробных неделях вымышлены, они нужны для практики.">Companies and people in the trials are made up for practice.</p>
-</div></section>
-
-<section class="band me" id="me"><div class="wrap">
-  <h2 data-ru="Мой прогресс">My progress</h2>
-  <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
-  <div id="mine"></div>
-</div></section>
-
-<section class="band trial" id="trial"><div class="wrap">
-  <h2 data-ru="Попробуйте неделю прямо сейчас">Try a week right now</h2>
-  <p class="lead" data-ru="Выберите профессию. Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Pick a career. Your progress stays in this browser, so you can come back tomorrow.</p>
-  <label class="pick"><span data-ru="Профессия">Career</span><select id="ctabs"></select></label>
-  <div class="app">
-    <aside class="side">
-      <div class="co" id="sco"></div>
-      <h3 id="srole"></h3>
-      <div style="font-size:14px;opacity:.85" id="ptext"></div>
-      <div class="bar"><i id="pbar"></i></div>
-      <div class="dlist" id="dlist"></div>
-    </aside>
-    <div class="main" id="day"></div>
   </div>
 </div></section>
 
@@ -431,14 +426,14 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 <section class="band end"><div class="wrap">
   <h2 data-ru="Начните первую неделю сегодня вечером">Try your first week tonight</h2>
   <p data-ru="Пять дней, одна профессия и гораздо более ясное понимание того, чем вы хотите заниматься.">Five days, one career, and a much clearer idea of what you want to do next.</p>
-  <a class="btn" href="#trial" style="margin-top:12px" data-ru="Выбрать профессию">Pick a career</a>
+  <a class="btn" href="#careers" style="margin-top:12px" data-ru="Выбрать профессию">Pick a career</a>
 </div></section>
 
 <script src="careers.js"></script>
 <script src="guidance.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
-  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" data-ru="Мой прогресс">My progress</a></nav>
+  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" class="melink" data-ru="Мой прогресс">My progress</a></nav>
   <nav aria-label="More"><b data-ru="Ещё">More</b><a href="#schools" data-ru="Школам и компаниям">Schools and companies</a><a href="#faq" data-ru="Вопросы">Questions</a><a href="https://github.com/adahan10/synapkor" data-ru="Открытый код на GitHub">Open source on GitHub</a></nav>
 </div><p class="fine" data-ru="Компании и люди в пробных неделях вымышлены. Тест — для знакомства с профессиями, а не психологический диагноз.">Companies and people in the trials are made up. The test is for exploring careers, not a psychological diagnosis.</p></footer>
 
@@ -775,6 +770,7 @@ function mine(){
   const box=document.getElementById('mine');if(!box)return;
   const tried=order.filter(k=>(st.p[k]&&st.p[k].done.length));
   const fin=tried.filter(k=>st.p[k].done.length===5),s=scores();
+  const used=!!(tried.length||s);document.getElementById('me').hidden=!used;document.querySelectorAll('.melink').forEach(a=>a.hidden=!used);
   const code=s?TY.slice().sort((a,b)=>s[b]-s[a]).slice(0,3).join(''):'—';
   const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
   const tiles=`<div class="tiles">${stat(tried.length,t('careers started','профессий начато'))}${stat(fin.length,t('certificates earned','сертификатов получено'))}${stat(tried.reduce((a,k)=>a+st.p[k].done.length,0),t('work days done','рабочих дней пройдено'))}${stat(code,t('your test profile','ваш профиль теста'))}</div>`;
@@ -793,6 +789,7 @@ function mine(){
     next?`<p>→ ${t('Try next, based on your test','Попробуйте следующей, по вашему тесту')}: <button type="button" class="linkbtn" data-open="${next}">${L(C[next].tab)} (${fit(s,next)}%)</button></p>`:`<p>→ <a href="#test">${t('Take the career test to get a personal suggestion for what to try next.','Пройдите профтест, чтобы получить личный совет, что попробовать дальше.')}</a></p>`].join('');
   box.innerHTML=tiles+(rows?`<div class="mlist">${rows}</div>`:'')+`<div class="tips">${tips}</div>`;
 }
+mine();
 document.getElementById('mine').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){setCar(b.dataset.open);document.getElementById('trial').scrollIntoView()}});
 document.getElementById('csearch').addEventListener('input',()=>cards());
 function setLang(l){
