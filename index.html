@@ -6,7 +6,7 @@
 <title>Synapkor job trials</title>
 <meta name="claude:search" content="Website for Synapkor, a career exploration platform where students try a real job for one week before choosing it, in English and Russian. Five working trial weeks: web developer, product designer, social media marketer, accountant and nurse, each with daily tasks from a manager, feedback and a certificate. Photo-led design with real-looking students at work. Similar to virtual job simulation and virtual internship sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b0f1a);--ink:light-dark(#0f1424,#eef1fb);--mute:light-dark(#525a6e,#a9b1c7);
@@ -41,48 +41,28 @@ nav .navend{margin-left:auto;display:flex;gap:10px;align-items:center}
 .lang button[aria-pressed=true]{background:var(--blue2);color:var(--blue)}
 @media(max-width:860px){nav .links{display:none}}
 @media(max-width:420px){nav .navend .btn{padding:0 14px}}
+/* phone menu */
+.menubtn{display:none;min-height:40px;width:44px;padding:0;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line);font-size:20px}
+.themebtn{min-height:40px;width:44px;padding:0;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px}
+@media(max-width:860px){.menubtn{display:inline-flex}
+ nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+ nav.open .links a{padding:12px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}}
+@media(max-width:420px){.lang button{padding:0 8px}}
+/* career cards */
+.card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,20,36,.14);border-color:var(--blue)}
+.card .go{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:var(--blue2);color:var(--blue);font-weight:700;font-size:15px}
+.card:hover .go{background:var(--blue);color:#fff}
+/* trial progress */
+.daybar{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.daybar a{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue)}
+.daybar b{font-size:15px}
+.daybar .bar{flex:1 1 120px;margin:0;background:var(--line)}
 
-.aud{display:flex;gap:6px;justify-content:center;padding:14px 16px 0;flex-wrap:wrap}
-.aud a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 16px;border-radius:999px;color:var(--mute)}
-.aud a.on{background:var(--blue2);color:var(--blue)}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 22px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:15px;padding:0;margin:0;list-style:none}
-.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
-.shot{position:relative;padding:0 0 40px 40px}
-.shot img{width:100%;height:min(620px,74vh);min-height:380px;object-fit:cover;object-position:60% 40%;border-radius:24px}
-.float{position:absolute;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 18px 40px -12px rgba(15,20,36,.35);padding:16px 18px;border:1px solid var(--line)}
-.f1{left:0;bottom:0;width:min(300px,78%)}
-.f2{right:-12px;top:28px;width:min(250px,62%)}
-@media(max-width:520px){.shot{padding:0 0 64px}.f2{right:8px;top:12px}.f1{left:8px}}
-.float small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.f1 .t{font-weight:700;font-size:16px;margin:0 0 10px}
-.ticks{list-style:none;padding:0;margin:0;font-size:14px;display:grid;gap:7px}
-.ticks li{display:flex;gap:9px;align-items:center}
-.ticks i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);font-style:normal;display:grid;place-items:center;font-size:11px}
-.ticks .y i{background:#1f9d5b;border-color:#1f9d5b;color:#fff}
-.ticks .n{font-weight:600}
-.ticks .n i{border-color:var(--blue)}
-.who{display:flex;gap:10px;align-items:center}
-.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#1d0800;display:grid;place-items:center;font-weight:800;font-size:14px}
-.f2 p{margin:8px 0 0;font-size:14px}
+[hidden]{display:none!important}
 
-.how{background:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column}
-.step .n{font-weight:700;font-size:15px;color:var(--blue)}
-.step h3{margin:6px 0 8px}
-.step p{font-size:15px;color:var(--mute)}
-.mini{margin-top:auto;background:var(--soft);border-radius:14px;padding:14px;font-size:14px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pills span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.pills .on{background:var(--blue);border-color:var(--blue);color:#fff}
-.mcert{background:var(--blue);color:#fff;border-radius:10px;padding:14px;text-align:center}
-.mcert b{display:block;font-size:17px}
+
 
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px}
 @media(max-width:1180px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -97,8 +77,6 @@ nav .navend{margin-left:auto;display:flex;gap:10px;align-items:center}
 .card .st{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:#1f9d5b}
 .card .st.draft{color:#b4541f}
 
-.trial{background:var(--ink);color:var(--bg)}
-.trial .lead{color:inherit;opacity:.75}
 .pick{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;font-weight:600}
 .pick select{font:600 17px Onest,sans-serif;min-height:52px;padding:0 44px 0 18px;border-radius:14px;border:0;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231d0800' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;color:#1d0800;appearance:none;cursor:pointer;max-width:100%}
 .pick select:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -112,7 +90,6 @@ nav .navend{margin-left:auto;display:flex;gap:10px;align-items:center}
 .cert .sk span{background:rgba(255,255,255,.18);color:#fff}
 .model{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--blue2);border-left:4px solid var(--blue)}
 .model p{margin:6px 0 0}
-.test{background:var(--blue2)}
 .qbox{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px);margin-top:24px;border:1px solid var(--line)}
 .qprog{font-weight:600;color:var(--blue);margin:0 0 6px}
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -179,16 +156,10 @@ nav .btn{white-space:nowrap}
 @media(max-width:560px){.bc{grid-template-columns:minmax(0,1fr)}}
 .next{padding-left:20px}.next li{margin-bottom:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.stats{background:var(--ink);color:var(--bg);padding:clamp(22px,3vw,34px) max(5vw,16px)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stats b{display:block;font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--acc)}
-.stats span{font-size:15px;opacity:.8}
-@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .search{display:block;margin-top:28px;max-width:520px}
 .search input{width:100%;font:16px Onest,sans-serif;min-height:52px;padding:0 18px 0 46px;border-radius:14px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23525a6e' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5L17 17'/%3E%3C/svg%3E") no-repeat 16px center;color:var(--ink)}
 .search+.filters{margin-top:14px}
 .empty{grid-column:1/-1;color:var(--mute);padding:24px 0}
-.me{background:var(--soft)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .tiles div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .tiles b{display:block;font-size:34px;font-weight:800;color:var(--blue);line-height:1.1;letter-spacing:.02em}
@@ -261,21 +232,9 @@ input[type=text]{font:16px Onest,sans-serif;padding:10px 14px;border-radius:12px
 .cert{border-radius:18px;padding:28px;background:var(--blue);color:#fff;text-align:center;margin-top:14px}
 .cert h4{font-size:clamp(22px,3vw,30px);margin:8px 0}
 
-.med{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--blue2)}
-@media(max-width:880px){.med{grid-template-columns:minmax(0,1fr)}}
-.med img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.med .txt{padding:clamp(32px,5vw,72px) max(5vw,16px)}
-.med ul{padding-left:20px;margin:0}
-.med li{margin-bottom:10px}
 
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
-.split > div{border-radius:22px;padding:clamp(24px,3vw,36px);background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.split > div:last-child{background:var(--acc);color:#1d0800}
-.split p{margin:0 0 16px}
-.split .btn{align-self:flex-start;margin-top:auto}
 
-.faq{max-width:820px}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue)}
@@ -287,120 +246,275 @@ details p{margin:12px 0 0;color:var(--mute)}
 .end .btn{background:#fff;color:var(--blue)}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .note{font-size:13px;color:var(--mute)}
+
+/* ===== v3: big photos, bold type, motion ===== */
+:root{--bg:light-dark(#ffffff,#0b0b0b);--soft:light-dark(#f4f4f2,#161616);--card:light-dark(#ffffff,#141414);
+--ink:light-dark(#0d0d0d,#f2f2f2);--mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e6e6e3,#2a2a2a);
+--blue:light-dark(#0d0d0d,#f2f2f2);--on:light-dark(#ffffff,#0b0b0b);--brand:light-dark(#d23d1a,#ff7a57);--blue2:light-dark(#f1f1ef,#1d1d1d);
+--acc:#ff5a36;--r:999px;--head:"Inter Tight",Onest,system-ui,sans-serif}
+body{font:16px/1.55 Onest,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(36px,5.6vw,76px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:19px;letter-spacing:-.015em;font-weight:700;line-height:1.2}
+.lead{font-size:18px;max-width:58ch;color:var(--mute)}
+.small,.note{font-size:14px;color:var(--mute)}
+button,.btn{color:var(--on);border-radius:999px;min-height:48px;padding:0 24px;font-weight:600;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active,button:active{transform:scale(.97)}
+.btn.alt{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.alt:hover{background:var(--soft)}
+.btn.hot{background:var(--acc);color:#1a0600}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px}.skip:focus{left:8px}
+nav{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{min-height:64px;gap:28px}
+.logo{font:800 21px var(--head);letter-spacing:-.04em}.logo b{width:28px;height:28px;border-radius:50%;font-size:15px;color:var(--on)}
+nav .links{gap:2px}nav .links a{padding:8px 14px;border-radius:999px;font-size:15px}
+nav .links a[aria-current=page]{color:var(--ink);background:var(--soft)}
+.lang,.themebtn,.menubtn{border-radius:999px}.lang button{border-radius:999px;min-height:34px;color:var(--mute)}.themebtn,.menubtn{min-height:40px;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{display:block;outline:0}
+.view{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(48px,6vw,96px)}
+.view[data-view=home]{padding:0 0 clamp(48px,6vw,96px)}
+.narrow{max-width:900px}
+.ph{font-size:clamp(34px,4.6vw,60px);margin-bottom:10px}
+/* home */
+.bighero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#111}
+.bighero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.bighero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000c 100%)}
+.bighero .ht{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,6vw,72px)}
+.bighero h1{max-width:13ch;margin-bottom:16px;color:#fff}
+.bighero .lead{color:#ffffffd9}
+.bighero .btn{background:#fff;color:#0d0d0d}
+.bighero .btn.alt{background:#ffffff24;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55;backdrop-filter:blur(10px)}
+.bighero .small{color:#ffffffb3}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 14px}
+.block{padding:clamp(56px,7vw,104px) max(5vw,16px) 0}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.headrow h2{margin:0}
+.more{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1.5px solid currentColor}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step .n{display:inline-grid;place-items:center;font:800 15px var(--head);color:var(--brand);margin-bottom:8px}
+.step h3{margin:0 0 6px;font-size:22px}.step p{color:var(--mute);margin:0}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc{position:relative;display:block;aspect-ratio:3/4;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:#222;transform-style:preserve-3d;transition:transform .25s}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover img{transform:scale(1.06)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 50%,#000b)}
+.pc span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.pc b{display:block;font:700 20px var(--head);letter-spacing:-.02em}.pc small{opacity:.85}
+.daywrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.daywrap{grid-template-columns:minmax(0,1fr)}}
+.demo{border-radius:22px;background:var(--card);overflow:hidden;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px #0005}
+.dtop{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.dtop span:first-child{font-weight:700;color:var(--ink)}
+.dbody{display:grid;grid-template-columns:170px minmax(0,1fr)}
+@media(max-width:520px){.dbody{grid-template-columns:minmax(0,1fr)}.ddays{display:none}}
+.ddays{list-style:none;margin:0;padding:12px;border-right:1px solid var(--line);font-size:13px;display:grid;gap:2px;align-content:start}
+.ddays li{padding:8px 10px;border-radius:10px;color:var(--mute)}
+.ddays li.ok{color:var(--ink)}.ddays li.ok::after{content:" ✓";color:var(--brand)}
+.ddays li.on{background:var(--soft);color:var(--ink);font-weight:700}
+.dmain{padding:20px}
+/* 3D stress ball */
+.squish{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.squish{grid-template-columns:minmax(0,1fr)}}
+.ballbox{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;border-radius:28px;background:radial-gradient(circle at 50% 40%,var(--soft),var(--bg) 70%);touch-action:none;cursor:grab;overflow:hidden}
+.ballbox:active{cursor:grabbing}
+.ballbox canvas{display:block;width:100%;height:100%}
+.ballbox .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:var(--mute);pointer-events:none}
+.squeezes{font:800 clamp(40px,6vw,72px)/1 var(--head);letter-spacing:-.04em;color:var(--brand);margin:8px 0 4px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.bighero img{animation:none}.pc,.pc img{transition:none}}
+/* catalog */
+.catalog{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+@media(max-width:860px){.catalog{grid-template-columns:minmax(0,1fr);gap:16px}}
+.facets{position:sticky;top:80px}@media(max-width:860px){.facets{position:static}}
+.search{margin:0;max-width:none}
+.search input{min-height:48px;border-radius:999px;font-size:15px;background-color:var(--soft);border:0}
+.filters{flex-direction:column;flex-wrap:nowrap;gap:2px;margin-top:16px}
+.filters button{justify-content:space-between;background:transparent;box-shadow:none;border-radius:999px;min-height:42px;padding:0 14px;color:var(--ink)}
+.filters button:hover{background:var(--soft)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button[aria-pressed=true] span{color:var(--bg)}
+@media(max-width:860px){.filters{flex-direction:row;overflow-x:auto;padding-bottom:4px}.filters button{flex:none;box-shadow:inset 0 0 0 1px var(--line)}}
+.cards{margin-top:0;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{border:0;border-radius:22px;background:transparent;transition:transform .25s}
+.card img{aspect-ratio:4/5;border-radius:22px;transition:transform .6s}
+.card{overflow:visible}.card>img{overflow:hidden}
+.card:hover img{transform:scale(1.03)}
+.card .in{padding:12px 4px 4px;gap:3px}
+.card .co{color:var(--mute);font-weight:500}.card h3{font-size:19px}
+.card .st{padding-top:6px;font-weight:600;font-size:13px}
+.card .go{margin-top:4px;display:block;color:var(--brand);font-size:13px;font-weight:600}
+.sk span{border-radius:999px;padding:4px 12px;background:var(--soft);color:var(--ink)}
+/* career page */
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:18px}.back:hover{color:var(--ink)}
+.cp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.cp{grid-template-columns:minmax(0,1fr)}.cpside{order:-1}}
+.cpcat{font-size:14px;color:var(--brand);font-weight:700;margin:0 0 8px}
+.cpmain h1{font-size:clamp(38px,5vw,68px)}
+.cpmain h2{margin-top:44px;font-size:clamp(24px,2.6vw,32px)}
+.facts2{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 26px}
+.facts2 dt{font-size:13px;color:var(--mute)}.facts2 dd{margin:0;font-weight:700;font-size:17px}
+.days{list-style:none;padding:0;margin:14px 0 0;counter-reset:d}
+.days li{display:flex;flex-direction:column;padding:16px 0 16px 52px;border-top:1px solid var(--line);position:relative;counter-increment:d}
+.days li::before{content:counter(d);position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 15px var(--head)}
+.days li.done::before{content:"✓";background:var(--ink);color:var(--bg)}
+.days li span{font-weight:600}.days li small{color:var(--mute);font-size:14px}
+.cpside{position:sticky;top:84px}@media(max-width:900px){.cpside{position:static}}
+.cpside img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.uni{border-radius:22px;background:var(--soft);margin-top:16px}
+/* workspace */
+.workhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#backlink{color:var(--mute);text-decoration:none;font-size:15px}#backlink:hover{color:var(--ink)}
+.pick{margin:0;font-weight:500;font-size:14px;color:var(--mute)}
+.pick select{min-height:42px;font-size:15px;border-radius:999px;background-color:var(--soft);color:var(--ink);box-shadow:none}
+.daybar{top:72px;margin-top:14px;border-radius:999px;box-shadow:none;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);padding:10px 20px}
+.bar{border-radius:999px}
+.app{border-radius:28px;border:1px solid var(--line);margin-top:14px}
+.side{background:var(--soft);color:var(--ink)}
+.side .co,.ptext{font-size:14px;color:var(--mute);opacity:1}
+.side .bar{background:var(--line)}
+.dlist button{color:var(--ink);box-shadow:none;border-radius:999px;min-height:42px}
+.dlist button:hover{background:var(--card)}
+.dlist button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.dlist .ok{color:inherit}
+.msg{border-radius:20px}.qbox{border-radius:28px}
+.tiles div,.mrow,.bc,.tips,.emptybox,.rep,.model,.preview,.adv,.warn,.draftnote,.choice label,.seq button{border-radius:18px}
+.chips button,.chips span,.qsteps span,.opts button,.joy button,.scale5 button{border-radius:999px}
+.opts button[aria-pressed=true],.joy button[aria-pressed=true],.scale5 button[aria-pressed=true],.chips button[aria-pressed=true],.qsteps .on{background:var(--ink);color:var(--bg)}
+.dots button[aria-pressed=true]{background:var(--ink)}
+.picked li::before,.seq button .k{background:var(--ink);color:var(--bg)}
+.av{background:var(--acc);color:#1a0600}
+.qprog,.pct,.tiles b,.linkbtn,.daybar a,.code{color:var(--brand)}
+.cert{background:var(--ink);color:var(--bg)}
+.bars i{background:var(--ink)}.bars .top i{background:var(--acc)}
+/* schools */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div{border-radius:28px;padding:clamp(24px,3.4vw,44px);background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.split>div:last-child{background:var(--ink);color:var(--bg)}.split>div:last-child p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.split>div:last-child .btn{background:var(--bg);color:var(--ink)}
+.split p{margin:0 0 16px;color:var(--mute)}.split .btn{align-self:flex-start;margin-top:auto}
+.medbox{margin-top:48px;padding:clamp(24px,3.4vw,44px);border-radius:28px;background:var(--soft)}
+.medbox ul{padding-left:20px;margin:0}.medbox li{margin-bottom:8px}
+.faq{max-width:820px;margin-top:48px}
+summary{font-size:18px;font-weight:600}summary::after{color:var(--ink)}
+footer{display:block;border-top:1px solid var(--line);padding:48px max(5vw,16px) 28px;color:var(--mute);font-size:15px}
 </style>
 </head>
 <body>
-
+<a class="skip" href="#view" data-ru="К содержимому">Skip to content</a>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><b>S</b>Synapkor</a>
-  <div class="links">
-    <a href="#careers" data-ru="Профессии">Careers</a>
-    <a href="#test" data-ru="Профтест">Career test</a>
-    <a href="#me" data-ru="Мой прогресс">My progress</a>
-    <a href="#how" data-ru="Как это работает">How it works</a>
-    <a href="#schools" data-ru="Школам">For schools</a>
-    <a href="#schools" data-ru="Компаниям">For companies</a>
+  <a class="logo" href="#" aria-label="Synapkor home"><b>S</b>Synapkor</a>
+  <div class="links" id="navlinks">
+    <a href="#careers" data-v="careers" data-ru="Профессии">Careers</a>
+    <a href="#test" data-v="test" data-ru="Профтест">Career test</a>
+    <a href="#me" data-v="me" class="melink" data-ru="Мой прогресс">My progress</a>
+    <a href="#schools" data-v="schools" data-ru="Школам и компаниям">Schools and companies</a>
   </div>
   <div class="navend">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
-    <a class="btn" href="#trial" data-ru="Начать">Start free</a>
+    <button type="button" class="themebtn" id="themebtn" aria-label="Switch light or dark mode">☾</button>
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">☰</button>
   </div>
 </div></nav>
 
-<div class="aud" id="top">
-  <a class="on" href="#top" data-ru="Студентам">For students</a>
-  <a href="#schools" data-ru="Школам">For schools</a>
-  <a href="#schools" data-ru="Компаниям">For companies</a>
-</div>
+<main id="view" tabindex="-1">
 
-<header class="band hero" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap">
-  <div>
-    <h1 data-ru="Поработайте неделю в профессии, прежде чем учиться ей годами">Spend a week in the job before you spend years studying for it</h1>
-    <p class="lead" data-ru="Выберите одну из 28 профессий — от программиста и врача до юриста, учителя и гида. Руководитель присылает задания, проверяет вашу работу и честно говорит, как всё прошло.">Pick one of 28 careers, from programmer and doctor to lawyer, teacher and tour guide. A manager sends you tasks, reviews your work and tells you honestly how it went.</p>
-    <div class="cta">
-      <a class="btn hot" href="#trial" data-ru="Начать бесплатную неделю">Start a free week</a>
-      <a class="btn alt" href="#test" data-ru="Пройти профтест">Take the career test</a>
+<section class="view" data-view="home" id="top">
+  <div class="bighero">
+    <img src="img/hero.jpg" width="928" height="1152" alt="" fetchpriority="high">
+    <div class="ht">
+      <h1 data-ru="Поработайте неделю в профессии, прежде чем учиться ей годами">Spend a week in the job before you spend years studying for it</h1>
+      <p class="lead" data-ru="Выберите одну из 28 профессий — от программиста и врача до юриста, учителя и гида. Руководитель присылает задания, проверяет вашу работу и честно говорит, как всё прошло.">Pick one of 28 careers, from programmer and doctor to lawyer, teacher and tour guide. A manager sends you tasks, reviews your work and tells you honestly how it went.</p>
+      <div class="cta">
+        <a class="btn" href="#careers" data-ru="Выбрать профессию">Pick a career</a>
+        <a class="btn alt" href="#test" data-ru="Не знаю, что выбрать: пройти тест">Not sure yet? Take the test</a>
+      </div>
+      <p class="small" data-ru="Бесплатно. Без регистрации. На русском и английском. Около часа в день.">Free. No sign-up. In English and Russian. About an hour a day.</p>
     </div>
-    <ul class="facts">
-      <li data-ru="Бесплатно для студентов">Free for students</li>
-      <li>English · Русский</li>
-      <li data-ru="Около часа в день">About an hour a day</li>
-    </ul>
   </div>
-  <div class="shot">
-    <img src="img/hero.jpg" width="928" height="1152" alt="A student smiles at her laptop by a café window, working on a task with a notebook and tea beside her" data-ru-alt="Студентка улыбается, глядя в ноутбук у окна кафе, рядом блокнот и чай">
-    <div class="float f2"><div class="who"><span class="av">A</span><div><small style="margin:0" data-ru="Айзада, тимлид">Aizada, team lead</small><b style="font-size:14px" data-ru="Отличная работа!">Nice fix!</b></div></div><p data-ru="Кнопка регистрации выглядит отлично. Готовы к завтрашнему заданию?">The Sign up button looks great. Ready for tomorrow's task?</p></div>
-    <div class="float f1"><small data-ru="Неделя веб-разработчика · День 2 из 5">Web developer week · Day 2 of 5</small><p class="t" data-ru="Исправить кнопку регистрации">Fix the Sign up button</p>
-      <ul class="ticks">
-        <li class="y"><i>✓</i><span data-ru="Прочитать задание от Айзады">Read the brief from Aizada</span></li>
-        <li class="y"><i>✓</i><span data-ru="Поменять цвет кнопки">Change the button colour</span></li>
-        <li class="n"><i></i><span data-ru="Отправить на проверку">Send it for review</span></li>
-      </ul></div>
+  <div class="block rv">
+    <div class="headrow"><h2 data-ru="С чего начать">Good places to start</h2><a href="#careers" class="more" data-ru="Все 28 профессий">All 28 careers</a></div>
+    <div class="feat" id="feat"></div>
   </div>
-</div></header>
-
-<div class="stats"><div class="wrap">
-  <div><b>28</b><span data-ru="профессий в 6 группах">careers in 6 groups</span></div>
-  <div><b>140</b><span data-ru="рабочих дней с заданиями">work days of tasks</span></div>
-  <div><b>4</b><span data-ru="части профтеста">parts in the career test</span></div>
-  <div><b>100%</b><span data-ru="бесплатно для учеников">free for students</span></div>
-</div></div>
-
-<section class="band how" id="how"><div class="wrap">
-  <h2 data-ru="Как проходит пробная неделя">How a trial week works</h2>
-  <p class="lead" data-ru="Каждая профессия устроена одинаково: пять дней, как настоящая первая неделя на работе.">Every career follows the same five-day rhythm as a real first week at work.</p>
-  <div class="steps">
-    <div class="step"><span class="n" data-ru="Шаг 1">Step 1</span><h3 data-ru="Выберите профессию">Pick a career</h3><p data-ru="Выберите работу, которая вам интересна. Опыт не нужен.">Choose a job you're curious about. No experience needed.</p>
-      <div class="mini pills"><span class="on" data-ru="Веб-разработчик">Web developer</span><span data-ru="Дизайнер">Designer</span><span data-ru="Маркетолог">Marketer</span><span data-ru="Бухгалтер">Accountant</span><span data-ru="Медсестра">Nurse</span></div></div>
-    <div class="step"><span class="n" data-ru="Шаг 2">Step 2</span><h3 data-ru="Выполняйте настоящие задания">Do the real tasks</h3><p data-ru="Одно задание в день от руководителя в компании.">One task a day, set by your manager at a company.</p>
-      <div class="mini"><ul class="ticks"><li class="y"><i>✓</i><span data-ru="Знакомство с командой">Meet the team</span></li><li class="y"><i>✓</i><span data-ru="Исправить кнопку">Fix the button</span></li><li class="n"><i></i><span data-ru="Найти ошибку в ценах">Find the price bug</span></li></ul></div></div>
-    <div class="step"><span class="n" data-ru="Шаг 3">Step 3</span><h3 data-ru="Получайте честный отзыв">Get honest feedback</h3><p data-ru="Руководитель говорит, что получилось, а что стоит попробовать снова.">Your manager tells you what worked and what to try again.</p>
-      <div class="mini"><div class="who"><span class="av">A</span><span data-ru="«Понятно и дружелюбно. Это половина работы.»">"Clear and friendly. That's half of this job."</span></div></div></div>
-    <div class="step"><span class="n" data-ru="Шаг 4">Step 4</span><h3 data-ru="Решайте уверенно">Decide with confidence</h3><p data-ru="Пройдите неделю, получите сертификат и поймите, ваша ли это работа.">Finish the week, get a certificate, and know if this job is for you.</p>
-      <div class="mini"><div class="mcert"><span style="font-size:13px;opacity:.85" data-ru="Пробная неделя пройдена">Trial completed</span><b data-ru="Младший веб-разработчик">Junior web developer</b></div></div></div>
+  <div class="block rv">
+    <h2 data-ru="Как проходит неделя">How the week works</h2>
+    <ol class="steps">
+    <li class="step"><span class="n" data-ru="Шаг 1">Step 1</span><h3 data-ru="Выберите профессию">Pick a career</h3><p data-ru="Выберите работу, которая вам интересна. Опыт не нужен.">Choose a job you're curious about. No experience needed.</p></li>
+    <li class="step"><span class="n" data-ru="Шаг 2">Step 2</span><h3 data-ru="Выполняйте настоящие задания">Do the real tasks</h3><p data-ru="Одно задание в день от руководителя в компании.">One task a day, set by your manager at a company.</p></li>
+    <li class="step"><span class="n" data-ru="Шаг 3">Step 3</span><h3 data-ru="Получайте честный отзыв">Get honest feedback</h3><p data-ru="Руководитель говорит, что получилось, а что стоит попробовать снова.">Your manager tells you what worked and what to try again.</p></li>
+    <li class="step"><span class="n" data-ru="Шаг 4">Step 4</span><h3 data-ru="Решайте уверенно">Decide with confidence</h3><p data-ru="Пройдите неделю, получите сертификат и поймите, ваша ли это работа.">Finish the week, get a certificate, and know if this job is for you.</p></li>
+    </ol>
   </div>
-</div></section>
+  <div class="block rv daywrap">
+    <div><h2 data-ru="Так выглядит рабочий день">This is what a work day looks like</h2><p class="lead" data-ru="Руководитель присылает одно задание в день. Вы отвечаете, получаете честный отзыв и переходите к следующему дню.">Your manager sends one task a day. You answer, get honest feedback, and move on to the next day.</p></div>
+    <div class="demo" id="demo"></div>
+  </div>
+  <div class="block rv squish">
+    <div class="ballbox" id="ballbox"><canvas id="ball" aria-label="A 3D stress ball you can squeeze and spin" data-ru-label="3D-антистресс, который можно сжимать и крутить"></canvas><p class="hint" data-ru="Нажмите и держите, чтобы сжать. Потяните, чтобы покрутить.">Press and hold to squeeze. Drag to spin.</p></div>
+    <div><h2 data-ru="Сложно выбрать? Сожмите его">Hard to choose? Squeeze it</h2><p class="lead" data-ru="Выбор профессии — это стресс, и это нормально. Сожмите шарик, сделайте вдох и попробуйте одну неделю. Одна неделя ни к чему не обязывает.">Choosing a career is stressful, and that's normal. Squeeze the ball, take a breath, and try one week. One week commits you to nothing.</p>
+    <p class="squeezes" id="squeezes">0</p><p class="small" data-ru="сжатий сегодня">squeezes today</p></div>
+  </div>
+</section>
 
-<section class="band test" id="test"><div class="wrap">
-  <h2 data-ru="Найдите своё направление">Find your field</h2>
-  <p class="lead" data-ru="Не знаете, с чего начать? 4 короткие части: интересы, ценности, стиль работы и любимые предметы. Около 7 минут. Отвечайте честно, и мы покажем ваши сильные стороны, 5 подходящих профессий и где им учиться.">Not sure where to start? 4 short parts: interests, values, work style and favourite subjects. About 7 minutes. Answer honestly and we'll show your strengths, your 5 best-fitting careers and where to study them.</p>
-  <div id="quiz"></div>
-</div></section>
-
-<section class="band" id="careers"><div class="wrap">
-  <h2 data-ru="Профессии, которые можно попробовать">Careers you can try</h2>
+<section class="view" data-view="careers" id="careers" hidden><div class="wrap">
+  <h1 class="ph" data-ru="Профессии">Careers</h1>
   <p class="lead" data-ru="28 профессий, которые студенты выбирают чаще всего. У каждой своя компания, руководитель, пять дней заданий и навыки, которые вы отработаете. Недели врача и медсестры — черновики, пока их не проверят медики.">28 careers students choose most often. Each has its own company, manager, five days of tasks and the skills you'll practise. The doctor and nurse weeks are drafts until medical professionals review them.</p>
-  <label class="search"><span class="vh" data-ru="Поиск профессии">Search careers</span><input type="search" id="csearch" autocomplete="off" placeholder="Search: doctor, design, finance…" data-ru-ph="Поиск: врач, дизайн, финансы…"></label>
-  <div class="filters" id="filters" role="group" aria-label="Category"></div>
-  <div class="cards" id="cards"></div>
-  <p class="note" style="margin-top:14px" data-ru="Компании и люди в пробных неделях вымышлены, они нужны для практики.">Companies and people in the trials are made up for practice.</p>
+  <div class="catalog">
+    <aside class="facets">
+      <label class="search"><span class="vh" data-ru="Поиск профессии">Search careers</span><input type="search" id="csearch" autocomplete="off" placeholder="Search: doctor, design, finance…" data-ru-ph="Поиск: врач, дизайн, финансы…"></label>
+      <div class="filters" id="filters" role="group" aria-label="Category"></div>
+    </aside>
+    <div><div class="cards" id="cards"></div>
+    <p class="note" style="margin-top:14px" data-ru="Компании и люди в пробных неделях вымышлены, они нужны для практики.">Companies and people in the trials are made up for practice.</p></div>
+  </div>
 </div></section>
 
-<section class="band me" id="me"><div class="wrap">
-  <h2 data-ru="Мой прогресс">My progress</h2>
-  <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
-  <div id="mine"></div>
-</div></section>
+<section class="view" data-view="career" id="career" hidden><div class="wrap" id="cpage"></div></section>
 
-<section class="band trial" id="trial"><div class="wrap">
-  <h2 data-ru="Попробуйте неделю прямо сейчас">Try a week right now</h2>
-  <p class="lead" data-ru="Выберите профессию. Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Pick a career. Your progress stays in this browser, so you can come back tomorrow.</p>
-  <label class="pick"><span data-ru="Профессия">Career</span><select id="ctabs"></select></label>
+<section class="view work" data-view="work" id="trial" hidden><div class="wrap">
+  <div class="workhead">
+    <a href="#careers" id="backlink" data-ru="← Все профессии">← All careers</a>
+    <label class="pick"><span data-ru="Профессия">Career</span><select id="ctabs"></select></label>
+  </div>
+  <div class="daybar"><b id="daytext"></b><div class="bar"><i id="daybarfill"></i></div></div>
   <div class="app">
     <aside class="side">
       <div class="co" id="sco"></div>
       <h3 id="srole"></h3>
-      <div style="font-size:14px;opacity:.85" id="ptext"></div>
+      <div class="ptext" id="ptext"></div>
       <div class="bar"><i id="pbar"></i></div>
       <div class="dlist" id="dlist"></div>
     </aside>
     <div class="main" id="day"></div>
   </div>
+  <p class="note" data-ru="Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Your progress stays in this browser, so you can come back tomorrow.</p>
 </div></section>
 
-<section class="med">
-  <img src="img/nurse.jpg" width="1200" height="896" loading="lazy" alt="A nursing student takes a classmate's blood pressure while their teacher watches in a medical college classroom" data-ru-alt="Студентка-медик измеряет давление однокурснице, преподаватель наблюдает за ними в учебном классе медицинского колледжа">
-  <div class="txt">
+<section class="view" data-view="test" id="test" hidden><div class="wrap narrow">
+  <h1 class="ph" data-ru="Профтест">Career test</h1>
+  <p class="lead" data-ru="Не знаете, с чего начать? 4 короткие части: интересы, ценности, стиль работы и любимые предметы. Около 7 минут. Отвечайте честно, и мы покажем ваши сильные стороны, 5 подходящих профессий и где им учиться.">Not sure where to start? 4 short parts: interests, values, work style and favourite subjects. About 7 minutes. Answer honestly and we'll show your strengths, your 5 best-fitting careers and where to study them.</p>
+  <div id="quiz"></div>
+</div></section>
+
+<section class="view" data-view="me" id="me" hidden><div class="wrap">
+  <h1 class="ph" data-ru="Мой прогресс">My progress</h1>
+  <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
+  <div id="mine"></div>
+</div></section>
+
+<section class="view" data-view="schools" id="schools" hidden><div class="wrap">
+  <h1 class="ph" data-ru="Школам и компаниям">Schools and companies</h1>
+  <div class="split">
+    <div><h3 data-ru="Школы и университеты">Schools and universities</h3><p data-ru="Помогите каждому ученику выбрать профессию через настоящие задания на родном языке. Смотрите, какие профессии они пробуют и проходят до конца.">Give every student career guidance with real tasks, in their own language. See which careers they try and finish.</p><a class="btn" href="#faq" data-ru="Как это работает для школ">How it works for schools</a></div>
+    <div><h3 data-ru="Компании">Companies</h3><p data-ru="Превратите настоящую работу вашей команды в пробную неделю и познакомьтесь с мотивированными студентами ещё до выпуска. Мы ищем первых партнёров.">Turn your team's real work into a trial week and meet motivated students before they graduate. We're looking for our first partners.</p><a class="btn" href="#faq" data-ru="Стать партнёром">Become a partner</a></div>
+  </div>
+  <div class="medbox">
     <h2 data-ru="Практические навыки остаются в классе">Real skills stay in the classroom</h2>
     <p data-ru="Пробная неделя показывает, какова работа на самом деле. Она не заменяет школу, колледж или лицензию.">A trial shows you what a job is really like. It doesn't replace school, college or a licence.</p>
     <ul>
@@ -409,36 +523,24 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
       <li data-ru="Сертификат подтверждает, что вы прошли пробную неделю. Это не квалификация для работы.">The certificate says you completed a career trial. It is not a qualification to work.</li>
     </ul>
   </div>
-</section>
-
-<section class="band" id="schools"><div class="wrap">
-  <h2 data-ru="Для школ и компаний">For schools and companies</h2>
-  <div class="split">
-    <div><h3 data-ru="Школы и университеты">Schools and universities</h3><p data-ru="Помогите каждому ученику выбрать профессию через настоящие задания на родном языке. Смотрите, какие профессии они пробуют и проходят до конца.">Give every student career guidance with real tasks, in their own language. See which careers they try and finish.</p><a class="btn" href="#faq" data-ru="Как это работает для школ">How it works for schools</a></div>
-    <div><h3 data-ru="Компании">Companies</h3><p data-ru="Превратите настоящую работу вашей команды в пробную неделю и познакомьтесь с мотивированными студентами ещё до выпуска. Мы ищем первых партнёров.">Turn your team's real work into a trial week and meet motivated students before they graduate. We're looking for our first partners.</p><a class="btn" style="background:#1d0800" href="#faq" data-ru="Стать партнёром">Become a partner</a></div>
-  </div>
-</div></section>
-
-<section class="band how" id="faq"><div class="wrap faq">
+  <div class="faq" id="faq">
   <h2 data-ru="Вопросы">Questions</h2>
   <details><summary data-ru="Synapkor бесплатный?">Is Synapkor free?</summary><p data-ru="Да. Для студентов пробные недели бесплатны. Школы и компании позже будут платить за свои инструменты.">Yes. Trials are free for students. Schools and companies will pay for their own tools later.</p></details>
   <details><summary data-ru="Нужен ли опыт?">Do I need any experience?</summary><p data-ru="Нет. Каждая неделя начинается с нуля и объясняет всё, что нужно для заданий.">No. Each week starts from zero and explains everything you need for the tasks.</p></details>
   <details><summary data-ru="Какие профессии можно попробовать?">Which careers can I try?</summary><p data-ru="28 профессий в шести группах: технологии, медицина, бизнес и финансы, творчество, работа с людьми, а также работа руками и на природе. От программиста, врача и юриста до учителя, повара и гида. Пройдите несколько и сравните, что понравилось больше.">28 careers in six groups: technology, health, business and finance, creative, people, and hands-on and outdoors. From programmer, doctor and lawyer to teacher, cook and tour guide. Try a few and compare which one you enjoyed most.</p></details>
   <details><summary data-ru="Чем это отличается от Forage?">How is this different from Forage?</summary><p data-ru="Forage помогает устроиться в крупные компании. Synapkor помогает сначала выбрать профессию: он на русском и английском, создан для школьников и студентов и включает такие профессии, как медсестра.">Forage helps you get hired by big companies. Synapkor helps you choose a career in the first place: it's in English and Russian, built for school and university students, and includes jobs like nursing.</p></details>
   <details><summary data-ru="Можно указать сертификат в резюме?">Can I put the certificate on my CV?</summary><p data-ru="Можно упомянуть его как знакомство с профессией. Он показывает, что вы прошли пробную неделю, а не что у вас есть квалификация.">You can mention it as career exploration. It shows you completed a trial week, not that you are qualified for the job.</p></details>
+  </div>
 </div></section>
 
-<section class="band end"><div class="wrap">
-  <h2 data-ru="Начните первую неделю сегодня вечером">Try your first week tonight</h2>
-  <p data-ru="Пять дней, одна профессия и гораздо более ясное понимание того, чем вы хотите заниматься.">Five days, one career, and a much clearer idea of what you want to do next.</p>
-  <a class="btn" href="#trial" style="margin-top:12px" data-ru="Выбрать профессию">Pick a career</a>
-</div></section>
+</main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="careers.js"></script>
 <script src="guidance.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
-  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" data-ru="Мой прогресс">My progress</a></nav>
+  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" class="melink" data-ru="Мой прогресс">My progress</a></nav>
   <nav aria-label="More"><b data-ru="Ещё">More</b><a href="#schools" data-ru="Школам и компаниям">Schools and companies</a><a href="#faq" data-ru="Вопросы">Questions</a><a href="https://github.com/adahan10/synapkor" data-ru="Открытый код на GitHub">Open source on GitHub</a></nav>
 </div><p class="fine" data-ru="Компании и люди в пробных неделях вымышлены. Тест — для знакомства с профессиями, а не психологический диагноз.">Companies and people in the trials are made up. The test is for exploring careers, not a psychological diagnosis.</p></footer>
 
@@ -560,6 +662,23 @@ nurse:{img:'nurse',co:["City Clinic","Городская клиника"],about:
 const order=['web','design','market','acc','nurse'];
 Object.assign(C,window.MORE||{});order.push(...(window.MORE_ORDER||[]));
 const X=window.EXTRA||{level:{},skills:{},model:{}};
+// AI feedback on written tasks. Empty AI_URL = turned off, the site works as before.
+const AI_URL='';                 // e.g. 'https://synapkor-feedback.YOURNAME.workers.dev'
+// which written tasks use it (career:dayIndex). Doctor and nurse stay off until a medical professional reviews them.
+const AI_TASKS=Object.fromEntries(['web','design','market','acc','teacher','analyst','mobile','lawyer','sales','hr',
+  'electrician','journalist','support','graphic','cyber','founder','banker'].map(k=>[k+':3',1]));
+async function aiFeedback(key,d,answer){
+  if(!AI_URL||!AI_TASKS[key])return null;
+  const c=C[st.car],ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({lang:st.lang==='ru'?'ru':'en',manager:L(c.mgr),task:L(d.m),model:L(X.model[key]||''),answer})});
+    if(!r.ok)return null;           // daily limit reached, or the AI had a problem
+    const j=await r.json();
+    if(!j.feedback)return null;
+    return[j.verdict==='good'?1:0,j.feedback];
+  }catch(e){return null}finally{clearTimeout(timer)}
+}
 Object.entries({web:'tech',design:'creative',market:'business',acc:'business',nurse:'care'}).forEach(([k,v])=>C[k].cat=v);
 const CATS={all:["All","Все"],tech:["Technology","Технологии"],care:["Health","Медицина"],business:["Business and finance","Бизнес и финансы"],creative:["Creative","Творчество"],people:["People","Работа с людьми"],hands:["Hands-on and outdoors","Руками и на природе"]};
 let cat='all';
@@ -578,12 +697,13 @@ function cards(){
   const hay=k=>{const c=C[k],w=v=>Array.isArray(v)?v.join(' '):v||'';return [w(c.tab),w(c.co),w(c.role),w(CATS[c.cat]),(X.skills[k]||[]).map(w).join(' ')].join(' ').toLowerCase()};
   const list=order.filter(k=>(cat==='all'||C[k].cat===cat)&&(!q||q.split(/\s+/).every(w=>hay(k).includes(w))));
   if(!list.length){document.getElementById('cards').innerHTML=`<p class="empty">${t('No careers match. Try another word, or choose "All".','Ничего не найдено. Попробуйте другое слово или выберите «Все».')}</p>`;return}
-  document.getElementById('cards').innerHTML=list.map(k=>{const c=C[k];return `<a class="card" href="#trial" data-car="${k}"><img src="img/${c.img}.jpg" width="1200" height="896" loading="lazy" alt=""><div class="in"><span class="co">${L(c.co)}</span><h3>${L(c.tab)}</h3><span class="meta">${lvl(k)} · ${t('5 days, about 1 hour a day','5 дней, около часа в день')}</span><div class="sk">${skills(k).map(s=>`<span>${s}</span>`).join('')}</div><span class="st${c.draft?' draft':''}">${c.draft?t('Draft, not yet reviewed by medical professionals','Черновик, ещё не проверен медиками'):t('Open now','Открыто')}${prog(k).done.length===5?t(' · Completed ✓',' · Пройдено ✓'):''}</span></div></a>`}).join('');
+  document.getElementById('cards').innerHTML=list.map(k=>{const c=C[k];return `<a class="card" href="#career/${k}" data-car="${k}"><img src="img/${c.img}.jpg" width="1200" height="896" loading="lazy" alt=""><div class="in"><span class="co">${L(c.co)}</span><h3>${L(c.tab)}</h3><span class="meta">${lvl(k)} · ${t('5 days, about 1 hour a day','5 дней, около часа в день')}</span><div class="sk">${skills(k).map(s=>`<span>${s}</span>`).join('')}</div><span class="st${c.draft?' draft':''}">${c.draft?t('Draft, not yet reviewed by medical professionals','Черновик, ещё не проверен медиками'):t('Open now','Открыто')}${prog(k).done.length===5?t(' · Completed ✓',' · Пройдено ✓'):''}</span>${prog(k).done.length&&prog(k).done.length<5?`<span class="go">${t('In progress: '+prog(k).done.length+' of 5 days','В процессе: '+prog(k).done.length+' из 5 дней')}</span>`:''}</div></a>`}).join('');
 }
 function tabs(){
   document.getElementById('ctabs').innerHTML=Object.keys(CATS).filter(g=>g!=='all').map(g=>`<optgroup label="${L(CATS[g])}">${order.filter(k=>C[k].cat===g).map(k=>`<option value="${k}"${k===st.car?' selected':''}>${L(C[k].tab)}${prog(k).done.length===5?' ✓':''}</option>`).join('')}</optgroup>`).join('');
 }
-function progress(){const n=prog(st.car).done.length;document.getElementById('pbar').style.width=n*20+'%';document.getElementById('ptext').textContent=t(n+' of 5 days done','Пройдено дней: '+n+' из 5')}
+function progress(){const bl=document.getElementById('backlink');if(bl&&C[st.car]){bl.href='#career/'+st.car;bl.textContent=t('← Back to '+L(C[st.car].tab),'← Назад: '+L(C[st.car].tab))}
+  const n=prog(st.car).done.length,cd=Math.min(prog(st.car).cur+1,5);document.getElementById('daybarfill').style.width=n*20+'%';document.getElementById('daytext').textContent=(C[st.car]?L(C[st.car].tab)+' · ':'')+(n===5?t('Week done ✓','Неделя пройдена ✓'):t('Day '+cd+' of 5','День '+cd+' из 5'));document.getElementById('pbar').style.width=n*20+'%';document.getElementById('ptext').textContent=t(n+' of 5 days done','Пройдено дней: '+n+' из 5')}
 function cert(){const c=C[st.car],b=document.getElementById('certbox');b.innerHTML=`<div class="cert"><div>${t("Synapkor certificate of trial","Сертификат Synapkor о пробной неделе")}</div><h4></h4><div>${t("completed the trial week","прошёл(а) пробную неделю")}: ${L(c.role)}, ${L(c.co)}</div><div class="sk" style="justify-content:center;margin-top:12px">${skills(st.car).map(s=>`<span>${s}</span>`).join('')}</div><div style="margin-top:8px;opacity:.85;font-size:14px">${t("Career trial, not a work qualification","Знакомство с профессией, а не квалификация для работы")}</div></div>`;b.querySelector('h4').textContent=st.name}
 
 function render(){
@@ -627,17 +747,21 @@ function render(){
     const apply=()=>{P.css=ta.value;save();pv.setAttribute('style','all:revert;font:600 15px Onest,sans-serif;cursor:pointer');ta.value.replace(/([a-z-]+)\s*:\s*([^;}\n]+)/gi,(m,k,v)=>{pv.style.setProperty(k.trim().toLowerCase(),v.trim())})};
     ta.addEventListener('input',apply);apply();$('reset').onclick=()=>{ta.value=startCss;apply()}}
 
-  const check=()=>{
+  const check=async()=>{
     if(d.type==='final'){const n=$('nm').value.trim();if(n.length<2)return[0,t('Type your name first.','Сначала введите имя.')];if([0,1,2,3].some(i=>!P.done.includes(i)))return[0,t('Finish Monday to Thursday first. You are close!','Сначала пройдите дни с понедельника по четверг. Осталось немного!')];st.name=n;save();cert();return[1,t('Congratulations!','Поздравляем!')]}
     if(d.type==='choice'){const v=document.querySelector('input[name=q]:checked');if(!v)return[0,t('Pick an answer first.','Сначала выберите ответ.')];return +v.value===d.a?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='order'){if(seq.length<d.items.length)return[0,t('Put every item in order first.','Сначала расставьте все пункты.')];return seq.every((x,i)=>x===i)?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='number'){const v=+($('num').value.replace(/\D/g,''));if(!$('num').value.trim())return[0,t('Type a number first.','Сначала введите число.')];return v===d.a?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='write'){const a=$('ans').value.trim();if(a.split(/\s+/).filter(Boolean).length<d.min)return[0,t('Write a bit more: at least two full sentences.','Напишите чуть больше: хотя бы два полных предложения.')];
-      if(d.bad&&d.bad[0].test(a))return[0,L(d.bad[1])];if(d.need&&!d.need[0].test(a))return[0,L(d.need[1])];return[1,L(d.ok)]}
+      if(d.bad&&d.bad[0].test(a))return[0,L(d.bad[1])];if(d.need&&!d.need[0].test(a))return[0,L(d.need[1])];
+      // the quick rules passed: ask the AI manager, or keep the normal reply if it can't answer
+      const ai=await aiFeedback(st.car+':'+P.cur,d,a);return ai||[1,L(d.ok)]}
     if(d.type==='css'){const cs=getComputedStyle($('pv'));const o=cs.backgroundColor.replace(/\s/g,'')==='rgb(255,107,44)',r=parseFloat(cs.borderTopLeftRadius)>=20;
       return o&&r?[1,t("Perfect, that's exactly what we wanted. Pushing it live!","Отлично, именно то, что нужно. Выкладываем на сайт!")]:[0,t('Almost. ','Почти. ')+(o?'':t('The colour should be exactly #ff6b2c. ','Цвет должен быть ровно #ff6b2c. '))+(r?'':t('It still needs border-radius: 999px.','Ещё нужен border-radius: 999px.'))]}
   };
-  $('check').onclick=()=>{const[ok,x]=check();const fb=$('fb');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(d.type==='final'?'':L(c.mgr).split(',')[0]+': ')+x;
+  $('check').onclick=async()=>{const btn=$('check');if(btn.disabled)return;btn.disabled=true;
+    if(d.type==='write')$('fb').textContent=t('Your manager is reading your reply…','Руководитель читает ваш ответ…');
+    const[ok,x]=await check();btn.disabled=false;const fb=$('fb');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(d.type==='final'?'':L(c.mgr).split(',')[0]+': ')+x;
     // count wrong attempts for the end-of-week report
     if(!ok&&d.type!=='final'&&!P.done.includes(P.cur)){P.miss=P.miss||{};P.miss[P.cur]=(P.miss[P.cur]||0)+1;save()}
     if(!ok)return;
@@ -769,12 +893,13 @@ document.getElementById('quiz').addEventListener('click',async e=>{
   if(b.id==='tfinish'){x.done=1;top();if(prog(st.car).done.length>=4)report();return}
   if(b.id==='qagain'){st.t=null;return top()}
   if(b.id==='tcopy'){try{await navigator.clipboard.writeText(resultText());b.textContent=t('Copied ✓','Скопировано ✓')}catch(err){b.textContent=t('Copy not available here','Копирование недоступно')}return}
-  if(d.try){setCar(d.try);document.getElementById('trial').scrollIntoView()}
+  if(d.try){location.hash='career/'+d.try}
 });
 function mine(){
   const box=document.getElementById('mine');if(!box)return;
   const tried=order.filter(k=>(st.p[k]&&st.p[k].done.length));
   const fin=tried.filter(k=>st.p[k].done.length===5),s=scores();
+  const used=!!(tried.length||s);document.querySelectorAll('.melink').forEach(a=>a.hidden=!used);
   const code=s?TY.slice().sort((a,b)=>s[b]-s[a]).slice(0,3).join(''):'—';
   const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
   const tiles=`<div class="tiles">${stat(tried.length,t('careers started','профессий начато'))}${stat(fin.length,t('certificates earned','сертификатов получено'))}${stat(tried.reduce((a,k)=>a+st.p[k].done.length,0),t('work days done','рабочих дней пройдено'))}${stat(code,t('your test profile','ваш профиль теста'))}</div>`;
@@ -793,7 +918,8 @@ function mine(){
     next?`<p>→ ${t('Try next, based on your test','Попробуйте следующей, по вашему тесту')}: <button type="button" class="linkbtn" data-open="${next}">${L(C[next].tab)} (${fit(s,next)}%)</button></p>`:`<p>→ <a href="#test">${t('Take the career test to get a personal suggestion for what to try next.','Пройдите профтест, чтобы получить личный совет, что попробовать дальше.')}</a></p>`].join('');
   box.innerHTML=tiles+(rows?`<div class="mlist">${rows}</div>`:'')+`<div class="tips">${tips}</div>`;
 }
-document.getElementById('mine').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){setCar(b.dataset.open);document.getElementById('trial').scrollIntoView()}});
+mine();
+document.getElementById('mine').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){location.hash='work/'+b.dataset.open}});
 document.getElementById('csearch').addEventListener('input',()=>cards());
 function setLang(l){
   st.lang=l;save();document.documentElement.lang=l;
@@ -801,15 +927,133 @@ function setLang(l){
   alts.forEach(el=>el.alt=l==='ru'?el.dataset.ruAlt:el.dataset.enAlt);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelectorAll('[data-ru-ph]').forEach(el=>{el.dataset.enPh=el.dataset.enPh||el.placeholder;el.placeholder=l==='ru'?el.dataset.ruPh:el.dataset.enPh});
-  cards();quizRender();render();
+  cards();quizRender();render();try{applyTheme();homeRender();route(true)}catch(e){console.error(e)}
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 document.getElementById('ctabs').addEventListener('change',e=>setCar(e.target.value));
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;cards()}});
-document.getElementById('cards').addEventListener('click',e=>{const a=e.target.closest('[data-car]');if(a)setCar(a.dataset.car)});
 document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prog(st.car).cur=+b.dataset.i;save();render()});
 if(!C[st.car])st.car='web';
+// ---------- pages ("rooms") ----------
+const VIEWS=[...document.querySelectorAll('.view')];
+const esc=x=>String(x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function careerPage(k){
+  const c=C[k],P=prog(k),n=P.done.length,sk=(X.skills[k]||[]).map(L);
+  const go=n===5?t('Review the week','Открыть неделю'):n?t('Continue with day '+Math.min(P.cur+1,5),'Продолжить: день '+Math.min(P.cur+1,5)):t('Start the week','Начать неделю');
+  document.getElementById('cpage').innerHTML=`<a class="back" href="#careers">${t('← All careers','← Все профессии')}</a>
+  <div class="cp">
+    <div class="cpmain">
+      <p class="cpcat">${L(CATS[c.cat])}</p>
+      <h1>${esc(L(c.tab))}</h1>
+      <p class="lead">${t('You join','Вы работаете в')} <b>${esc(L(c.co))}</b>, ${esc(L(c.about))}, ${t('as','как')} ${esc(L(c.role)).toLowerCase()}. ${t('Your manager is','Ваш руководитель —')} ${esc(L(c.mgr))}.</p>
+      <dl class="facts2"><div><dt>${t('Level','Уровень')}</dt><dd>${lvl(k)}</dd></div><div><dt>${t('Time','Время')}</dt><dd>${t('5 days, about 1 hour a day','5 дней, около часа в день')}</dd></div><div><dt>${t('Progress','Прогресс')}</dt><dd>${n===5?t('Finished','Пройдено'):t(n+' of 5 days','Дней: '+n+' из 5')}</dd></div></dl>
+      ${c.draft?`<p class="warn">${t('This week is a draft. Medical professionals have not reviewed it yet. A trial shows what the job is like. It does not replace training or a licence.','Эта неделя — черновик, медики её ещё не проверили. Пробная неделя показывает, какова работа, но не заменяет обучение и лицензию.')}</p>`:''}
+      <a class="btn" href="#work/${k}">${go}</a>
+      <h2>${t('Your five days','Ваши пять дней')}</h2>
+      <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
+      ${sk.length?`<h2>${t('Skills you practise','Навыки, которые вы тренируете')}</h2><div class="sk">${sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+    </div>
+    <aside class="cpside"><img src="img/${c.img}.jpg" width="1200" height="896" alt="">${uniHtml(k)}</aside>
+  </div>`;
+}
+function homeRender(){
+  const c=C.web,d=c.days[1],P=prog('web');
+  const box=document.getElementById('demo');if(!box)return;
+  box.innerHTML=`<div class="dtop"><span>${esc(L(c.co))}</span><span>${t('Web developer · Day 2 of 5','Веб-разработчик · День 2 из 5')}</span></div>
+  <div class="dbody"><ol class="ddays">${c.days.map((x,i)=>`<li class="${i===1?'on':i<1?'ok':''}">${esc(L(x.t))}</li>`).join('')}</ol>
+  <div class="dmain"><div class="msg"><span class="av">${L(c.mgr).trim()[0]}</span><div><small>${esc(L(c.mgr))}</small><p>${esc(L(d.m))}</p></div></div>
+  <a class="btn" href="#career/web">${P.done.length?t('Continue this week','Продолжить неделю'):t('Open this week','Открыть эту неделю')}</a></div></div>`;
+  const pick=['web','guide','doctor','chef','analyst','teacher','architect','lawyer'].filter(k=>C[k]);
+  document.getElementById('feat').innerHTML=pick.map(k=>`<a class="pc" href="#career/${k}"><img src="img/${C[k].img}.jpg" alt="" loading="lazy"><span><b>${esc(L(C[k].tab))}</b><small>${esc(L(C[k].co))}</small></span></a>`).join('');
+}
+const TITLE={home:['Synapkor: try the job before you choose it','Synapkor: попробуйте работу, прежде чем выбрать'],careers:['Careers','Профессии'],test:['Career test','Профтест'],me:['My progress','Мой прогресс'],schools:['Schools and companies','Школам и компаниям'],work:['Trial week','Пробная неделя']};
+let curV='home',curK='';
+function route(soft){
+  const h=decodeURIComponent(location.hash.slice(1));let [v,k]=h.split('/');
+  if(!v||v==='top')v='home';if(v==='faq')v='schools';if(v==='trial')v='work';
+  if(!VIEWS.some(x=>x.dataset.view===v))v='home';
+  if(v==='career'&&!C[k])v='careers';
+  if(v==='career')careerPage(k);
+  if(v==='work'&&!soft){if(C[k]&&k!==st.car)setCar(k);else render()}
+  curV=v;curK=k||'';
+  VIEWS.forEach(x=>x.hidden=x.dataset.view!==v);
+  document.querySelectorAll('#navlinks a').forEach(a=>{if(a.dataset.v===v||(v==='career'&&a.dataset.v==='careers'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=v==='career'?L(C[k].tab)+' · Synapkor':v==='home'?L(TITLE.home):L(TITLE[v]||TITLE.home)+' · Synapkor';
+  if(soft)return;
+  if(h==='faq')document.getElementById('faq').scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{route();const m=document.getElementById('view');m.focus({preventScroll:true})});
+
+const nv=document.querySelector('nav'),mb=document.getElementById('menubtn');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.getElementById('navlinks').addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const thb=document.getElementById('themebtn');
+const isDark=()=>st.theme?st.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){if(st.theme)document.documentElement.dataset.theme=st.theme;thb.textContent=isDark()?'☀':'☾';thb.title=isDark()?t('Light mode','Светлая тема'):t('Dark mode','Тёмная тема')}
+thb.addEventListener('click',()=>{st.theme=isDark()?'light':'dark';save();applyTheme()});
+applyTheme();
 setLang(st.lang);
+route();
+// ---------- motion: reveal on scroll, tilt on photo cards ----------
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvo=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>calm||!rvo?el.classList.add('in'):rvo.observe(el));
+if(!calm&&matchMedia('(hover: hover)').matches){
+  document.addEventListener('pointermove',e=>{const c=e.target.closest('.pc');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+  document.addEventListener('pointerout',e=>{const c=e.target.closest('.pc');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+}
+// ---------- 3D stress ball ----------
+function stressBall(){
+  const box=document.getElementById('ballbox'),cv=document.getElementById('ball');
+  if(!box||!window.THREE){if(box)box.closest('.squish').hidden=true;return}
+  const T3=THREE,rnd=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  rnd.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(35,1,.1,100);cam.position.z=5.2;
+  const geo=new T3.IcosahedronGeometry(1.15,48),pos=geo.attributes.position,base=pos.array.slice();
+  const mat=new T3.MeshPhysicalMaterial({color:0xff5a36,roughness:.35,clearcoat:.6,clearcoatRoughness:.3});
+  const ball=new T3.Mesh(geo,mat);scene.add(ball);
+  scene.add(new T3.HemisphereLight(0xffffff,0x553322,.9));
+  const key=new T3.DirectionalLight(0xffffff,1.1);key.position.set(2,3,4);scene.add(key);
+  const rim=new T3.DirectionalLight(0xffd2c4,.6);rim.position.set(-3,-1,-2);scene.add(rim);
+  let press=0,pressT=0,vx=.004,vy=.006,drag=null,count=0,hit=null,t=0;
+  const cnt=document.getElementById('squeezes');
+  try{const d=JSON.parse(localStorage.getItem('synapkor-squeeze')||'{}');if(d.day===new Date().toDateString())count=d.n|0}catch(e){}
+  cnt.textContent=count;
+  const ray=new T3.Raycaster(),v2=new T3.Vector2(),inv=new T3.Matrix4();
+  const aim=e=>{const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObject(ball)[0];if(h){inv.copy(ball.matrixWorld).invert();hit=h.point.clone().applyMatrix4(inv)}else hit=null};
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:0};pressT=1;aim(e)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);vy=dx*.004;vx=dy*.004;drag.x=e.clientX;drag.y=e.clientY;if(drag.moved>12)pressT=.35;aim(e)});
+  const up=()=>{if(drag&&drag.moved<12){count++;cnt.textContent=count;try{localStorage.setItem('synapkor-squeeze',JSON.stringify({day:new Date().toDateString(),n:count}))}catch(e){}}drag=null;pressT=0;hit=null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;rnd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size);ro.observe(box);size();
+  let pv=0;const pVel={v:0};
+  const tmp=new T3.Vector3();
+  function frame(){
+    t+=.016;
+    // spring towards the target squeeze, so it bounces back when let go
+    pVel.v+=(pressT-press)*.18;pVel.v*=.78;press+=pVel.v;
+    if(!drag){vx*=.97;vy*=.97;if(Math.abs(vy)<.002)vy+=.00005}
+    ball.rotation.x+=vx;ball.rotation.y+=vy;
+    const a=pos.array;
+    for(let i=0;i<a.length;i+=3){
+      const x=base[i],y=base[i+1],z=base[i+2];
+      let wob=calm?0:.035*Math.sin(x*3+t*1.6)*Math.sin(y*3+t*1.3)*Math.sin(z*3+t*1.1);
+      let dent=0;if(hit){tmp.set(x,y,z);const d=tmp.distanceTo(hit);dent=-Math.max(0,.5-d)*press*.9}
+      const k=1+wob+dent;
+      a[i]=x*k*(1+press*.18);a[i+1]=y*k*(1-press*.3);a[i+2]=z*k*(1+press*.18);
+    }
+    pos.needsUpdate=true;geo.computeVertexNormals();
+    rnd.render(scene,cam);
+    if(!document.hidden&&box.offsetParent)requestAnimationFrame(frame);else{waiting=true}
+  }
+  let waiting=false;
+  const wake=()=>{if(waiting&&box.offsetParent&&!document.hidden){waiting=false;requestAnimationFrame(frame)}};
+  addEventListener('hashchange',()=>setTimeout(wake,30));document.addEventListener('visibilitychange',wake);
+  requestAnimationFrame(frame);
+}
+stressBall();
+
 }
 </script>
 </body>

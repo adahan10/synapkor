@@ -1,0 +1,13 @@
+name = "synapkor-feedback"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Only these sites may call the Worker (comma-separated, no spaces)
+ALLOWED_ORIGINS = "http://localhost:8000"
+DAILY_LIMIT = "300"
+MODEL = "claude-opus-5-5"
+
+[[kv_namespaces]]
+binding = "USAGE"
+id = "PUT_YOUR_KV_ID_HERE"
