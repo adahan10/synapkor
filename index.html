@@ -562,7 +562,9 @@ Object.assign(C,window.MORE||{});order.push(...(window.MORE_ORDER||[]));
 const X=window.EXTRA||{level:{},skills:{},model:{}};
 // AI feedback on written tasks. Empty AI_URL = turned off, the site works as before.
 const AI_URL='';                 // e.g. 'https://synapkor-feedback.YOURNAME.workers.dev'
-const AI_TASKS={'web:3':1};      // which written tasks use it (career:dayIndex). Start with one.
+// which written tasks use it (career:dayIndex). Doctor and nurse stay off until a medical professional reviews them.
+const AI_TASKS=Object.fromEntries(['web','design','market','acc','teacher','analyst','mobile','lawyer','sales','hr',
+  'electrician','journalist','support','graphic','cyber','founder','banker'].map(k=>[k+':3',1]));
 async function aiFeedback(key,d,answer){
   if(!AI_URL||!AI_TASKS[key])return null;
   const c=C[st.car],ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);

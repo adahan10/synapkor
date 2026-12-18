@@ -15,6 +15,6 @@ If the Worker is off, slow (12 s), over its daily limit or broken, the site give
 
 ## Settings
 
-- `AI_TASKS` in `index.html`: which written tasks use AI (`career:dayIndex`). Starts with `web:3` only.
+- `AI_TASKS` in `index.html`: which written tasks use AI (`career:dayIndex`). On for all 17 written tasks except doctor and nurse, which stay off until a medical professional reviews them.
 - `DAILY_LIMIT`: most AI replies per day for the whole site. After that, normal replies.
 - `MODEL`: `claude-opus-5-5` is the smartest; `claude-haiku-5-5` is about 40x cheaper.
