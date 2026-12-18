@@ -41,6 +41,24 @@ nav .navend{margin-left:auto;display:flex;gap:10px;align-items:center}
 .lang button[aria-pressed=true]{background:var(--blue2);color:var(--blue)}
 @media(max-width:860px){nav .links{display:none}}
 @media(max-width:420px){nav .navend .btn{padding:0 14px}}
+/* phone menu */
+.menubtn{display:none;min-height:40px;width:44px;padding:0;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line);font-size:20px}
+.themebtn{min-height:40px;width:44px;padding:0;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line);font-size:18px}
+@media(max-width:860px){.menubtn{display:inline-flex}
+ nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+ nav.open .links a{padding:12px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}}
+@media(max-width:420px){.lang button{padding:0 8px}}
+/* career cards */
+.card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,20,36,.14);border-color:var(--blue)}
+.card .go{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:var(--blue2);color:var(--blue);font-weight:700;font-size:15px}
+.card:hover .go{background:var(--blue);color:#fff}
+/* trial progress */
+.daybar{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:10px 16px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.daybar a{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue)}
+.daybar b{font-size:15px}
+.daybar .bar{flex:1 1 120px;margin:0;background:var(--line)}
+
 
 [hidden]{display:none!important}
 
@@ -291,13 +309,15 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><b>S</b>Synapkor</a>
-  <div class="links">
+  <div class="links" id="navlinks">
     <a href="#careers" data-ru="Профессии">Careers</a>
     <a href="#test" data-ru="Профтест">Career test</a>
     <a href="#me" class="melink" data-ru="Мой прогресс">My progress</a>
   </div>
   <div class="navend">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
+    <button type="button" class="themebtn" id="themebtn" aria-label="Switch light or dark mode">☾</button>
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">☰</button>
     <a class="btn" href="#careers" data-ru="Начать">Start free</a>
   </div>
 </div></nav>
@@ -347,6 +367,7 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <h2 data-ru="Попробуйте неделю прямо сейчас">Try a week right now</h2>
   <p class="lead" data-ru="Выберите профессию. Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Pick a career. Your progress stays in this browser, so you can come back tomorrow.</p>
   <label class="pick"><span data-ru="Профессия">Career</span><select id="ctabs"></select></label>
+  <div class="daybar"><a href="#careers" data-ru="← Все профессии">← All careers</a><b id="daytext"></b><div class="bar"><i id="daybarfill"></i></div></div>
   <div class="app">
     <aside class="side">
       <div class="co" id="sco"></div>
@@ -573,12 +594,12 @@ function cards(){
   const hay=k=>{const c=C[k],w=v=>Array.isArray(v)?v.join(' '):v||'';return [w(c.tab),w(c.co),w(c.role),w(CATS[c.cat]),(X.skills[k]||[]).map(w).join(' ')].join(' ').toLowerCase()};
   const list=order.filter(k=>(cat==='all'||C[k].cat===cat)&&(!q||q.split(/\s+/).every(w=>hay(k).includes(w))));
   if(!list.length){document.getElementById('cards').innerHTML=`<p class="empty">${t('No careers match. Try another word, or choose "All".','Ничего не найдено. Попробуйте другое слово или выберите «Все».')}</p>`;return}
-  document.getElementById('cards').innerHTML=list.map(k=>{const c=C[k];return `<a class="card" href="#trial" data-car="${k}"><img src="img/${c.img}.jpg" width="1200" height="896" loading="lazy" alt=""><div class="in"><span class="co">${L(c.co)}</span><h3>${L(c.tab)}</h3><span class="meta">${lvl(k)} · ${t('5 days, about 1 hour a day','5 дней, около часа в день')}</span><div class="sk">${skills(k).map(s=>`<span>${s}</span>`).join('')}</div><span class="st${c.draft?' draft':''}">${c.draft?t('Draft, not yet reviewed by medical professionals','Черновик, ещё не проверен медиками'):t('Open now','Открыто')}${prog(k).done.length===5?t(' · Completed ✓',' · Пройдено ✓'):''}</span></div></a>`}).join('');
+  document.getElementById('cards').innerHTML=list.map(k=>{const c=C[k];return `<a class="card" href="#trial" data-car="${k}"><img src="img/${c.img}.jpg" width="1200" height="896" loading="lazy" alt=""><div class="in"><span class="co">${L(c.co)}</span><h3>${L(c.tab)}</h3><span class="meta">${lvl(k)} · ${t('5 days, about 1 hour a day','5 дней, около часа в день')}</span><div class="sk">${skills(k).map(s=>`<span>${s}</span>`).join('')}</div><span class="st${c.draft?' draft':''}">${c.draft?t('Draft, not yet reviewed by medical professionals','Черновик, ещё не проверен медиками'):t('Open now','Открыто')}${prog(k).done.length===5?t(' · Completed ✓',' · Пройдено ✓'):''}</span><span class="go" aria-hidden="true">${prog(k).done.length?t('Continue this week →','Продолжить неделю →'):t('Try this week →','Попробовать неделю →')}</span></div></a>`}).join('');
 }
 function tabs(){
   document.getElementById('ctabs').innerHTML=Object.keys(CATS).filter(g=>g!=='all').map(g=>`<optgroup label="${L(CATS[g])}">${order.filter(k=>C[k].cat===g).map(k=>`<option value="${k}"${k===st.car?' selected':''}>${L(C[k].tab)}${prog(k).done.length===5?' ✓':''}</option>`).join('')}</optgroup>`).join('');
 }
-function progress(){const n=prog(st.car).done.length;document.getElementById('pbar').style.width=n*20+'%';document.getElementById('ptext').textContent=t(n+' of 5 days done','Пройдено дней: '+n+' из 5')}
+function progress(){const n=prog(st.car).done.length,cd=Math.min(prog(st.car).cur+1,5);document.getElementById('daybarfill').style.width=n*20+'%';document.getElementById('daytext').textContent=(C[st.car]?L(C[st.car].tab)+' · ':'')+(n===5?t('Week done ✓','Неделя пройдена ✓'):t('Day '+cd+' of 5','День '+cd+' из 5'));document.getElementById('pbar').style.width=n*20+'%';document.getElementById('ptext').textContent=t(n+' of 5 days done','Пройдено дней: '+n+' из 5')}
 function cert(){const c=C[st.car],b=document.getElementById('certbox');b.innerHTML=`<div class="cert"><div>${t("Synapkor certificate of trial","Сертификат Synapkor о пробной неделе")}</div><h4></h4><div>${t("completed the trial week","прошёл(а) пробную неделю")}: ${L(c.role)}, ${L(c.co)}</div><div class="sk" style="justify-content:center;margin-top:12px">${skills(st.car).map(s=>`<span>${s}</span>`).join('')}</div><div style="margin-top:8px;opacity:.85;font-size:14px">${t("Career trial, not a work qualification","Знакомство с профессией, а не квалификация для работы")}</div></div>`;b.querySelector('h4').textContent=st.name}
 
 function render(){
@@ -798,7 +819,7 @@ function setLang(l){
   alts.forEach(el=>el.alt=l==='ru'?el.dataset.ruAlt:el.dataset.enAlt);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelectorAll('[data-ru-ph]').forEach(el=>{el.dataset.enPh=el.dataset.enPh||el.placeholder;el.placeholder=l==='ru'?el.dataset.ruPh:el.dataset.enPh});
-  cards();quizRender();render();
+  cards();quizRender();render();try{applyTheme()}catch(e){}
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 document.getElementById('ctabs').addEventListener('change',e=>setCar(e.target.value));
@@ -806,6 +827,14 @@ document.getElementById('filters').addEventListener('click',e=>{const b=e.target
 document.getElementById('cards').addEventListener('click',e=>{const a=e.target.closest('[data-car]');if(a)setCar(a.dataset.car)});
 document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prog(st.car).cur=+b.dataset.i;save();render()});
 if(!C[st.car])st.car='web';
+const nv=document.querySelector('nav'),mb=document.getElementById('menubtn');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.getElementById('navlinks').addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+const thb=document.getElementById('themebtn');
+const isDark=()=>st.theme?st.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){if(st.theme)document.documentElement.dataset.theme=st.theme;thb.textContent=isDark()?'☀':'☾';thb.title=isDark()?t('Light mode','Светлая тема'):t('Dark mode','Тёмная тема')}
+thb.addEventListener('click',()=>{st.theme=isDark()?'light':'dark';save();applyTheme()});
+applyTheme();
 setLang(st.lang);
 }
 </script>
