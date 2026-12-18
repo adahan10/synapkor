@@ -1,0 +1,3 @@
+{ "name": "synapkor-feedback", "private": true, "type": "module",
+  "dependencies": { "@anthropic-ai/sdk": "latest" },
+  "devDependencies": { "wrangler": "latest" } }

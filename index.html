@@ -560,6 +560,21 @@ nurse:{img:'nurse',co:["City Clinic","Городская клиника"],about:
 const order=['web','design','market','acc','nurse'];
 Object.assign(C,window.MORE||{});order.push(...(window.MORE_ORDER||[]));
 const X=window.EXTRA||{level:{},skills:{},model:{}};
+// AI feedback on written tasks. Empty AI_URL = turned off, the site works as before.
+const AI_URL='';                 // e.g. 'https://synapkor-feedback.YOURNAME.workers.dev'
+const AI_TASKS={'web:3':1};      // which written tasks use it (career:dayIndex). Start with one.
+async function aiFeedback(key,d,answer){
+  if(!AI_URL||!AI_TASKS[key])return null;
+  const c=C[st.car],ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({lang:st.lang==='ru'?'ru':'en',manager:L(c.mgr),task:L(d.m),model:L(X.model[key]||''),answer})});
+    if(!r.ok)return null;           // daily limit reached, or the AI had a problem
+    const j=await r.json();
+    if(!j.feedback)return null;
+    return[j.verdict==='good'?1:0,j.feedback];
+  }catch(e){return null}finally{clearTimeout(timer)}
+}
 Object.entries({web:'tech',design:'creative',market:'business',acc:'business',nurse:'care'}).forEach(([k,v])=>C[k].cat=v);
 const CATS={all:["All","Все"],tech:["Technology","Технологии"],care:["Health","Медицина"],business:["Business and finance","Бизнес и финансы"],creative:["Creative","Творчество"],people:["People","Работа с людьми"],hands:["Hands-on and outdoors","Руками и на природе"]};
 let cat='all';
@@ -627,17 +642,21 @@ function render(){
     const apply=()=>{P.css=ta.value;save();pv.setAttribute('style','all:revert;font:600 15px Onest,sans-serif;cursor:pointer');ta.value.replace(/([a-z-]+)\s*:\s*([^;}\n]+)/gi,(m,k,v)=>{pv.style.setProperty(k.trim().toLowerCase(),v.trim())})};
     ta.addEventListener('input',apply);apply();$('reset').onclick=()=>{ta.value=startCss;apply()}}
 
-  const check=()=>{
+  const check=async()=>{
     if(d.type==='final'){const n=$('nm').value.trim();if(n.length<2)return[0,t('Type your name first.','Сначала введите имя.')];if([0,1,2,3].some(i=>!P.done.includes(i)))return[0,t('Finish Monday to Thursday first. You are close!','Сначала пройдите дни с понедельника по четверг. Осталось немного!')];st.name=n;save();cert();return[1,t('Congratulations!','Поздравляем!')]}
     if(d.type==='choice'){const v=document.querySelector('input[name=q]:checked');if(!v)return[0,t('Pick an answer first.','Сначала выберите ответ.')];return +v.value===d.a?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='order'){if(seq.length<d.items.length)return[0,t('Put every item in order first.','Сначала расставьте все пункты.')];return seq.every((x,i)=>x===i)?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='number'){const v=+($('num').value.replace(/\D/g,''));if(!$('num').value.trim())return[0,t('Type a number first.','Сначала введите число.')];return v===d.a?[1,L(d.ok)]:[0,L(d.no)]}
     if(d.type==='write'){const a=$('ans').value.trim();if(a.split(/\s+/).filter(Boolean).length<d.min)return[0,t('Write a bit more: at least two full sentences.','Напишите чуть больше: хотя бы два полных предложения.')];
-      if(d.bad&&d.bad[0].test(a))return[0,L(d.bad[1])];if(d.need&&!d.need[0].test(a))return[0,L(d.need[1])];return[1,L(d.ok)]}
+      if(d.bad&&d.bad[0].test(a))return[0,L(d.bad[1])];if(d.need&&!d.need[0].test(a))return[0,L(d.need[1])];
+      // the quick rules passed: ask the AI manager, or keep the normal reply if it can't answer
+      const ai=await aiFeedback(st.car+':'+P.cur,d,a);return ai||[1,L(d.ok)]}
     if(d.type==='css'){const cs=getComputedStyle($('pv'));const o=cs.backgroundColor.replace(/\s/g,'')==='rgb(255,107,44)',r=parseFloat(cs.borderTopLeftRadius)>=20;
       return o&&r?[1,t("Perfect, that's exactly what we wanted. Pushing it live!","Отлично, именно то, что нужно. Выкладываем на сайт!")]:[0,t('Almost. ','Почти. ')+(o?'':t('The colour should be exactly #ff6b2c. ','Цвет должен быть ровно #ff6b2c. '))+(r?'':t('It still needs border-radius: 999px.','Ещё нужен border-radius: 999px.'))]}
   };
-  $('check').onclick=()=>{const[ok,x]=check();const fb=$('fb');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(d.type==='final'?'':L(c.mgr).split(',')[0]+': ')+x;
+  $('check').onclick=async()=>{const btn=$('check');if(btn.disabled)return;btn.disabled=true;
+    if(d.type==='write')$('fb').textContent=t('Your manager is reading your reply…','Руководитель читает ваш ответ…');
+    const[ok,x]=await check();btn.disabled=false;const fb=$('fb');fb.className='feedback '+(ok?'good':'bad');fb.textContent=(d.type==='final'?'':L(c.mgr).split(',')[0]+': ')+x;
     // count wrong attempts for the end-of-week report
     if(!ok&&d.type!=='final'&&!P.done.includes(P.cur)){P.miss=P.miss||{};P.miss[P.cur]=(P.miss[P.cur]||0)+1;save()}
     if(!ok)return;
