@@ -39,11 +39,27 @@ python -m http.server 8000
 
 Then open http://localhost:8000. Progress is saved in the browser's `localStorage`.
 
+## AI agents
+
+Two Claude-powered agents help students:
+
+- **Manas**, the career coach: a chat that sees the student's test result and trial weeks and suggests what to try next.
+- **Manager feedback**: after a written task, the week's manager reads the student's reply and gives personal feedback.
+
+Both run in one serverless function, `api/ai.js`, so the API key and prompts never reach the browser. Without it (plain `http.server`, GitHub Pages) the site still works: the AI buttons simply say they're unavailable.
+
+To run them, deploy to [Vercel](https://vercel.com) and set `ANTHROPIC_API_KEY` in the project's environment variables, or run `vercel dev` locally. Before going public, add a Vercel Firewall rate-limit rule for `/api/ai` and a monthly spend limit in the Claude Console. `npm test` checks the request validation.
+
+## The team agents
+
+`CLAUDE.md` is the team handbook, and `.claude/agents/` holds six Claude Code agents that help run the company: `career-writer`, `marketer`, `designer`, `researcher`, `reviewer` and `partnerships`. Open the repo in Claude Code and ask, for example, "use the career-writer to add a pilot week". Each agent keeps its learnings in `.claude/agent-memory/`.
+
 ## Files
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
 - `guidance.js`: interests test questions, career-to-interest codes and the universities list
+- `api/ai.js`: the AI agents (Manas and manager feedback)
 - `img/`: one photo per career (AI-generated, documentary style)
 
 ## Add a career

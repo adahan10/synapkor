@@ -1,0 +1,11 @@
+{
+  "name": "synapkor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test api/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

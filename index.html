@@ -231,6 +231,11 @@ footer{display:block}
 .draftnote{background:#fff3e8;color:#7a3208;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 .msg{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:14px 16px;margin-bottom:18px}
 .msg p{margin:0}.msg small{color:var(--mute);display:block;font-size:13px}
+.msg .ai{white-space:pre-line}
+.chat{max-height:560px;overflow:auto;margin:20px 0 14px;max-width:760px}
+.chat .me{flex-direction:row-reverse;background:var(--blue2);margin-left:auto;max-width:85%}
+.chat .me .av{background:var(--blue);color:#fff}
+#chatf{max-width:760px}#chatf input{flex:1 1 240px}
 .main ul{padding-left:20px;margin:0 0 16px}
 .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0 14px}
 @media(max-width:640px){.editor{grid-template-columns:minmax(0,1fr)}}
@@ -382,6 +387,14 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
   <div id="mine"></div>
 </div></section>
 
+<section class="band" id="manas"><div class="wrap">
+  <h2 data-ru="Манас — ваш карьерный наставник">Manas, your career coach</h2>
+  <p class="lead" data-ru="Спросите что угодно о выборе профессии. Манас видит результат вашего теста и недели, которые вы прошли, поэтому советы — именно для вас.">Ask anything about choosing a career. Manas sees your test result and the weeks you've tried, so the advice is about you.</p>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="row" id="chatf"><label class="vh" for="chatin" data-ru="Ваш вопрос">Your question</label><input type="text" id="chatin" autocomplete="off" maxlength="1000" placeholder="e.g. Which career should I try next?" data-ru-ph="Например: какую профессию попробовать дальше?"><button type="submit" data-ru="Спросить">Ask</button><button type="button" class="btn alt" id="chatclear" data-ru="Новый разговор">New chat</button></form>
+  <p class="note" style="margin-top:10px" data-ru="Манас — это ИИ, он может ошибаться. Важное, например правила поступления, проверяйте на официальных сайтах. Не пишите пароли и контакты.">Manas is an AI and can make mistakes. Check important facts, like admission rules, on official sites. Don't share passwords or contact details.</p>
+</div></section>
+
 <section class="band trial" id="trial"><div class="wrap">
   <h2 data-ru="Попробуйте неделю прямо сейчас">Try a week right now</h2>
   <p class="lead" data-ru="Выберите профессию. Прогресс сохраняется в этом браузере, так что можно вернуться завтра.">Pick a career. Your progress stays in this browser, so you can come back tomorrow.</p>
@@ -438,7 +451,7 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px;justify-c
 <script src="guidance.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
-  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" data-ru="Мой прогресс">My progress</a></nav>
+  <nav aria-label="Footer"><b data-ru="Ученикам">Students</b><a href="#test" data-ru="Профтест">Career test</a><a href="#careers" data-ru="Профессии">Careers</a><a href="#me" data-ru="Мой прогресс">My progress</a><a href="#manas" data-ru="Наставник Манас">Coach Manas</a></nav>
   <nav aria-label="More"><b data-ru="Ещё">More</b><a href="#schools" data-ru="Школам и компаниям">Schools and companies</a><a href="#faq" data-ru="Вопросы">Questions</a><a href="https://github.com/adahan10/synapkor" data-ru="Открытый код на GitHub">Open source on GitHub</a></nav>
 </div><p class="fine" data-ru="Компании и люди в пробных неделях вымышлены. Тест — для знакомства с профессиями, а не психологический диагноз.">Companies and people in the trials are made up. The test is for exploring careers, not a psychological diagnosis.</p></footer>
 
@@ -456,6 +469,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   try{mine()}catch(e){}};
 const t=(en,ru)=>st.lang==='ru'?ru:en;
 const L=v=>Array.isArray(v)?t(v[0],v[1]):v;
+const safe=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// AI agents live in api/ai.js; where it isn't deployed (GitHub Pages, the artifact) this throws and callers fall back
+const ask=async body=>{const r=await fetch('api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,lang:st.lang})});
+  const j=r.ok?await r.json():{};if(!j.text)throw new Error('no reply');return j.text};
 
 const tr=[...document.querySelectorAll('[data-ru]')];tr.forEach(el=>el.dataset.en=el.innerHTML);
 const alts=[...document.querySelectorAll('[data-ru-alt]')];alts.forEach(el=>el.dataset.enAlt=el.alt);
@@ -644,7 +661,14 @@ function render(){
     const mod=X.model[st.car+':'+P.cur];
     if(mod&&!$('model')){const m=document.createElement('div');m.id='model';m.className='model';m.innerHTML=`<b>${t('Compare with a model answer','Сравните с примером ответа')}</b><p></p>`;m.querySelector('p').textContent=L(mod);fb.after(m)}
     if(!P.done.includes(P.cur)){P.done.push(P.cur);save();progress();tabs();document.querySelector(`.dlist [data-i="${P.cur}"] .ok`).textContent='✓'}
-    if(P.cur<4&&!$('next')){const nx=document.createElement('button');nx.id='next';nx.textContent=t('Next day','Следующий день');nx.style.marginTop='12px';nx.onclick=()=>{P.cur++;save();render()};($('model')||fb).after(nx)}};
+    if(d.type==='write'&&!$('askfb')){const b=document.createElement('button');b.id='askfb';b.type='button';b.className='btn alt';b.style.marginTop='12px';
+      b.textContent=t('Get detailed feedback from your manager','Подробный разбор от руководителя');
+      b.onclick=async()=>{b.disabled=true;b.textContent=t('Reading your reply…','Читаю ваш ответ…');const box=document.createElement('div');box.className='msg';box.style.marginTop='12px';
+        try{const x=await ask({agent:'feedback',manager:L(c.mgr),company:L(c.co),career:L(c.role),task:L(d.h)+'\n'+L(d.m),model:mod?L(mod):'',answer:$('ans').value});
+          box.innerHTML=`<span class="av">${initial}</span><div><small>${safe(L(c.mgr))}</small><p class="ai">${safe(x)}</p></div>`;b.replaceWith(box)}
+        catch(e){b.disabled=false;b.textContent=t('Feedback isn’t available right now. Compare with the model answer, or try again.','Разбор сейчас недоступен. Сравните с примером ответа или попробуйте ещё раз.')}};
+      ($('model')||fb).after(b)}
+    if(P.cur<4&&!$('next')){const nx=document.createElement('button');nx.id='next';nx.textContent=t('Next day','Следующий день');nx.style.marginTop='12px';nx.onclick=()=>{P.cur++;save();render()};($('askfb')||$('model')||fb).after(nx)}};
 }
 function setCar(k){if(!C[k])return;st.car=k;save();render()}
 const seen=()=>document.querySelectorAll('#ctabs [aria-pressed=true],.dlist [aria-current=true]').forEach(b=>b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-16);
@@ -795,13 +819,29 @@ function mine(){
 }
 document.getElementById('mine').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){setCar(b.dataset.open);document.getElementById('trial').scrollIntoView()}});
 document.getElementById('csearch').addEventListener('input',()=>cards());
+
+// Manas, the career coach: the chat is kept in st.chat; the greeting is shown but never sent
+const en=v=>Array.isArray(v)?v[0]:v;
+const manasCtx=()=>{const tried=order.filter(k=>st.p[k]&&st.p[k].done.length).map(k=>`${en(C[k].tab)}: ${st.p[k].done.length}/5 days${st.p[k].joy?`, enjoyed ${st.p[k].joy}/5`:''}`);
+  return `Career test: ${scores()?resultText():'not taken yet'}\nTrial weeks: ${tried.join('; ')||'none yet'}\nCareers on Synapkor: ${order.map(k=>en(C[k].tab)).join(', ')}`};
+const bubble=(m,me)=>`<div class="msg${me?' me':''}"><span class="av">${me?'✎':'M'}</span><div><small>${me?t('You','Вы'):t('Manas, career coach','Манас, наставник')}</small><p class="ai">${safe(m)}</p></div></div>`;
+function chat(wait){const box=document.getElementById('chat');st.chat=st.chat||[];
+  box.innerHTML=bubble(t("Hi, I'm Manas. Tell me what you enjoy, or ask which career to try next. I can see your test result and the weeks you've done.",'Привет, я Манас. Расскажите, что вам нравится, или спросите, какую профессию попробовать дальше. Я вижу результат вашего теста и пройденные недели.'))
+    +st.chat.map(m=>bubble(m.content,m.role==='user')).join('')+(wait?bubble(t('Thinking…','Думаю…')):'');
+  box.scrollTop=box.scrollHeight}
+document.getElementById('chatf').addEventListener('submit',async e=>{e.preventDefault();const inp=document.getElementById('chatin'),q=inp.value.trim(),btn=e.target.querySelector('[type=submit]');
+  if(!q||btn.disabled)return;inp.value='';btn.disabled=true;st.chat=[...(st.chat||[]),{role:'user',content:q}].slice(-20);save();chat(1);
+  try{st.chat.push({role:'assistant',content:await ask({agent:'manas',messages:st.chat,context:manasCtx()})})}
+  catch(err){st.chat.push({role:'assistant',content:t("Sorry, I can't answer right now. Please try again in a minute.",'Извините, сейчас не могу ответить. Попробуйте через минуту.')})}
+  save();btn.disabled=false;chat()});
+document.getElementById('chatclear').addEventListener('click',()=>{st.chat=[];save();chat()});
 function setLang(l){
   st.lang=l;save();document.documentElement.lang=l;
   tr.forEach(el=>el.innerHTML=l==='ru'?el.dataset.ru:el.dataset.en);
   alts.forEach(el=>el.alt=l==='ru'?el.dataset.ruAlt:el.dataset.enAlt);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.querySelectorAll('[data-ru-ph]').forEach(el=>{el.dataset.enPh=el.dataset.enPh||el.placeholder;el.placeholder=l==='ru'?el.dataset.ruPh:el.dataset.enPh});
-  cards();quizRender();render();
+  cards();quizRender();render();chat();
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 document.getElementById('ctabs').addEventListener('change',e=>setCar(e.target.value));
