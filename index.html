@@ -502,6 +502,15 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 .ins .go{grid-column:1/-1;background:var(--ink);color:var(--bg)}
 .ins h4{margin:0 0 6px;font-size:16px}.ins ul{margin:0;padding-left:20px;line-height:1.65}
 @media(max-width:700px){.ins{grid-template-columns:1fr}}
+/* check-in + class report */
+.checkin{margin-top:28px;padding:20px 22px;border-radius:22px;background:var(--soft)}
+.checkin p{margin:0 0 8px}.checkin .joy{margin-bottom:14px}
+.share,.classrep{margin-top:32px;padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--soft)}
+.share code{display:block;word-break:break-all;padding:12px;border-radius:12px;background:var(--card);margin:10px 0;font-size:13px}
+.classrep textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:14px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.classrep table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.classrep th,.classrep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.classrep .sum{font-weight:700;margin-top:14px}
 /* free + premium */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 @media(max-width:760px){.plans{grid-template-columns:1fr}}
@@ -648,6 +657,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <h1 class="ph" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</h1>
   <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали." data-ky="Бардык жумаларыңыз, сертификаттарыңыз жана тест жыйынтыгыңыз бир жерде. Сынап көргөн кесиптериңизди салыштырыңыз.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
   <div id="mine"></div>
+  <div id="sharebox"></div>
 </div></section>
 
 <section class="view" data-view="schools" id="schools" hidden><div class="wrap">
@@ -655,6 +665,13 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <div class="split">
     <div><h3 data-ru="Школы и университеты" data-ky="Мектептер жана университеттер">Schools and universities</h3><p data-ru="Помогите каждому ученику выбрать профессию через настоящие задания на родном языке. Смотрите, какие профессии они пробуют и проходят до конца." data-ky="Ар бир окуучуга өз тилинде чыныгы тапшырмалар аркылуу кесип тандоого жардам бериңиз. Алар кайсы кесиптерди сынап, аягына чыгарарын көрүңүз.">Give every student career guidance with real tasks, in their own language. See which careers they try and finish.</p><a class="btn" href="#faq" data-ru="Как это работает для школ" data-ky="Мектептер үчүн кантип иштейт">How it works for schools</a></div>
     <div><h3 data-ru="Компании" data-ky="Компаниялар">Companies</h3><p data-ru="Превратите настоящую работу вашей команды в пробную неделю и познакомьтесь с мотивированными студентами ещё до выпуска. Мы ищем первых партнёров." data-ky="Командаңыздын чыныгы ишин сынамык жумага айландырып, мотивацияланган студенттер менен алар бүтүргөнгө чейин таанышыңыз. Биз биринчи өнөктөштөрдү издеп жатабыз.">Turn your team's real work into a trial week and meet motivated students before they graduate. We're looking for our first partners.</p><a class="btn" href="#faq" data-ru="Стать партнёром" data-ky="Өнөктөш болуу">Become a partner</a></div>
+  </div>
+  <div class="classrep">
+    <h2 style="margin-top:0" data-ru="Отчёт по классу" data-ky="Класс боюнча отчёт">Class report</h2>
+    <p data-ru="Попросите учеников открыть «Мой прогресс» и прислать вам свой код. Вставьте коды сюда, по одному в строке. Данные никуда не отправляются." data-ky="Окуучулардан «Менин прогрессим» бөлүмүн ачып, кодун жөнөтүүсүн сураныңыз. Коддорду бул жерге, ар бирин жаңы саптан коюңуз. Маалымат эч жакка жөнөтүлбөйт.">Ask your students to open My progress and send you their code. Paste the codes here, one per line. Nothing is sent anywhere.</p>
+    <textarea id="classin" aria-label="Student codes" placeholder="SYN1.…"></textarea>
+    <p><button type="button" id="classbtn" data-ru="Показать отчёт" data-ky="Отчётту көрсөтүү">Show report</button></p>
+    <div id="classout"></div>
   </div>
   <div class="medbox">
     <h2 data-ru="Практические навыки остаются в классе" data-ky="Чыныгы көндүмдөр класста үйрөнүлөт">Real skills stay in the classroom</h2>
@@ -1143,6 +1160,7 @@ function countUp(root){if(calmM())return;root.querySelectorAll('.tiles b').forEa
 const calmM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function mine(){
   const box=document.getElementById('mine');if(!box)return;
+  const sb=document.getElementById('sharebox');if(sb)sb.innerHTML=shareHtml();
   const tried=order.filter(k=>(st.p[k]&&st.p[k].done.length));
   const fin=tried.filter(k=>st.p[k].done.length===5),s=scores();
   const fav=st.fav||[],used=!!(tried.length||s||fav.length);document.querySelectorAll('.melink').forEach(a=>a.hidden=!used);
@@ -1176,6 +1194,31 @@ function insightHtml(k){
   <div><h4>${t('The hard parts','Сложности','Кыйынчылыктары')}</h4>${li(I.hard)}</div>
   <div class="go"><h4>${t('How to start now','С чего начать уже сейчас','Азыр эмнеден баштоо керек')}</h4>${li(I.start)}</div></div>`;
 }
+// ---------- one-minute check-in + teacher codes (no server: data stays in the browser) ----------
+const CHG=[["Yes, I'm more sure about it","Да, теперь я увереннее","Ооба, азыр көбүрөөк ишенем"],["Yes, it's not for me","Да, это не для меня","Ооба, бул мен үчүн эмес"],["No change","Ничего не изменилось","Эч нерсе өзгөргөн жок"]];
+const REC=[["Yes","Да","Ооба"],["Maybe","Возможно","Балким"],["No","Нет","Жок"]];
+const pickRow=(list,attr,cur)=>`<div class="joy">${list.map((o,i)=>`<button type="button" ${attr}="${i+1}" aria-pressed="${cur===i+1}">${esc(L(o))}</button>`).join('')}</div>`;
+function checkHtml(k){const P=prog(k);return `<div class="checkin" data-ck="${k}"><h4 style="margin:0 0 10px">${t('One-minute check-in','Опрос на одну минуту','Бир мүнөттүк сурамжылоо')}</h4>
+  <p>${t('Did trying this job change what you want to study?','Изменила ли эта проба ваши планы на учёбу?','Бул сыноо окуу пландарыңызды өзгөрттүбү?')}</p>${pickRow(CHG,'data-chg',P.chg)}
+  <p>${t('Would you tell a friend to try Synapkor?','Посоветуете Synapkor другу?','Synapkorду досуңузга сунуштайсызбы?')}</p>${pickRow(REC,'data-rec',st.rec)}
+  ${P.chg&&st.rec?`<p class="small">${t('Thanks! Your teacher sees this when you share your code in My progress.','Спасибо! Учитель увидит это, когда вы отправите код из раздела «Мой прогресс».','Рахмат! Мугалимиңиз муну «Менин прогрессим» бөлүмүнөн кодуңузду жөнөткөндө көрөт.')}</p>`:''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chg],[data-rec]');if(!b)return;const k=b.closest('[data-ck]').dataset.ck;
+  if(b.dataset.chg)prog(k).chg=+b.dataset.chg;else st.rec=+b.dataset.rec;save();careerPage(k)});
+const enc=o=>'SYN1.'+btoa(encodeURIComponent(JSON.stringify(o)));
+const dec=x=>{try{x=x.trim();if(!x.startsWith('SYN1.'))return null;return JSON.parse(decodeURIComponent(atob(x.slice(5))))}catch(e){return null}};
+function myCode(){const s=scores(),c={};order.forEach(k=>{const P=st.p[k];if(P&&P.done.length)c[k]=[P.done.length,P.joy||0,P.chg||0]});
+  return enc({n:st.name||'',r:s?TY.slice().sort((a,b)=>s[b]-s[a]).slice(0,3).join(''):'',c,rec:st.rec||0})}
+function shareHtml(){return `<div class="share"><h3 style="margin-top:0">${t('Share with your teacher','Отправить учителю','Мугалимиңизге жөнөтүү')}</h3>
+  <p>${t('Copy this code and send it to your teacher (for example in Telegram). It holds your name, careers tried and check-in answers, nothing else.','Скопируйте этот код и отправьте учителю (например, в Telegram). В нём только имя, профессии и ответы на опрос.','Бул кодду көчүрүп, мугалимиңизге жөнөтүңүз (мисалы, Telegram аркылуу). Анда атыңыз, сыналган кесиптер жана сурамжылоо жооптору гана бар.')}</p>
+  <label for="shname"><b>${t('Your name','Ваше имя','Атыңыз')}</b></label><div class="row" style="margin:6px 0 4px"><input type="text" id="shname" autocomplete="name" value="${esc(st.name||'')}"></div>
+  <code id="mycode">${esc(myCode())}</code><button type="button" id="copycode">${t('Copy my code','Скопировать код','Кодду көчүрүү')}</button></div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='shname')return;st.name=e.target.value.trim();save();document.getElementById('mycode').textContent=myCode()});
+document.addEventListener('click',e=>{if(e.target.id!=='copycode')return;const v=document.getElementById('mycode').textContent;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('Code copied','Код скопирован','Код көчүрүлдү'))).catch(()=>toast(t('Select the code and copy it','Выделите код и скопируйте','Кодду белгилеп көчүрүңүз')))});
+function classReport(){const box=document.getElementById('classout');const rows=document.getElementById('classin').value.split(/\s+/).map(dec).filter(Boolean);
+  if(!rows.length){box.innerHTML=`<p>${t('No valid codes yet. Each code starts with SYN1.','Пока нет верных кодов. Каждый код начинается с SYN1.','Азырынча туура код жок. Ар бир код SYN1. менен башталат.')}</p>`;return}
+  const chg=rows.filter(r=>Object.values(r.c||{}).some(v=>v[2]===1||v[2]===2)).length,rec=rows.filter(r=>r.rec===1).length;
+  box.innerHTML=`<table><thead><tr><th>${t('Student','Ученик','Окуучу')}</th><th>${t('Careers tried','Профессий','Кесиптер')}</th><th>${t('Weeks finished','Недель пройдено','Бүткөн жумалар')}</th><th>${t('Interest code','Код интересов','Кызыкчылык коду')}</th><th>${t('Plans changed','Планы изменились','Пландар өзгөрдү')}</th></tr></thead><tbody>${rows.map(r=>{const v=Object.entries(r.c||{});return `<tr><td>${esc(r.n||'—')}</td><td>${v.map(([k])=>C[k]?esc(L(C[k].tab)):'').filter(Boolean).join(', ')||'—'}</td><td>${v.filter(([,x])=>x[0]===5).length}</td><td>${esc(r.r||'—')}</td><td>${v.some(([,x])=>x[2]===1||x[2]===2)?t('Yes','Да','Ооба'):'—'}</td></tr>`}).join('')}</tbody></table>
+  <p class="sum">${t(`${rows.length} students · ${chg} say a trial changed their study plans · ${rec} would tell a friend`,`Учеников: ${rows.length} · у ${chg} проба изменила планы · ${rec} посоветуют другу`,`Окуучулар: ${rows.length} · ${chg} окуучунун пландары өзгөрдү · ${rec} досуна сунуштайт`)}</p>`}
 function relHtml(k){
   if(!G||!G.code[k])return'';const c=G.code[k];
   const same=order.filter(o=>o!==k&&G.code[o]&&G.code[o][0]===c[0]);
@@ -1264,6 +1307,7 @@ function setLang(l){
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 document.getElementById('ctabs').addEventListener('change',e=>setCar(e.target.value));
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;cards()}});
+document.getElementById('classbtn').addEventListener('click',classReport);
 document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prog(st.car).cur=+b.dataset.i;save();render()});
 if(!C[st.car])st.car='web';
 // ---------- pages ("rooms") ----------
@@ -1284,6 +1328,7 @@ function careerPage(k){
       ${n===0?confBox(P.conf0,'cv0',t('Before you start: how sure are you that this job fits you?','Перед началом: насколько вы уверены, что эта работа вам подходит?','Баштоодон мурун: бул жумуш сизге туура келерине канчалык ишенесиз?')):''}
       <h2>${t('Your five days','Ваши пять дней')}</h2>
       <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}${locked(i)?LOCK:''}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
+      ${n?checkHtml(k):''}
       ${sk.length?`<h2>${t('Skills you practise','Навыки, которые вы тренируете')}</h2><div class="sk">${sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
       ${insightHtml(k)}
       ${relHtml(k)}

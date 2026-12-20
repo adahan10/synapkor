@@ -28,6 +28,11 @@ Each week has five kinds of task: multiple choice (including visual choices), pu
 - There is no real payment yet. "Try Premium free" turns on a demo pass saved in the browser, so the full product can be shown in schools. The price is not decided.
 - To make everything free again, set `PREMIUM_ON=false` in `index.html`.
 
+## For teachers
+
+- **One-minute check-in:** after a student finishes any day of a career, its page asks whether the trial changed their study plans and whether they'd tell a friend.
+- **Class report (no server):** in My progress, each student copies a short code (starts with `SYN1.`) and sends it to the teacher. On the Schools page, the teacher pastes the codes and sees a table: careers tried, weeks finished, interest code, and how many said a trial changed their plans. Nothing is sent anywhere.
+
 ## Guidance
 
 - **Career test** (about 7 minutes, 4 parts, every answer on a 5-point scale): 30 concrete activities rated from "Strongly dislike" to "Strongly like" (RIASEC / Holland model, in the style of the O*NET Interest Profiler), 6 work values, 4 work-style preferences, and favourite school subjects. It starts with honesty instructions and warns when answers are all alike or mostly "Not sure". Results: a 3-letter interest code, written feedback on strengths, the top 5 careers with a match % and the reasons each one fits, where to study, next steps and a "copy my results" button. It's for exploring careers, not a psychological diagnosis.
@@ -50,7 +55,7 @@ Then open http://localhost:8000. Progress is saved in the browser's `localStorag
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
-- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for the top careers
+- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for 10 top careers
 - `guidance.js`: interests test questions, career-to-interest codes and the universities list
 - `img/`: one photo per career (AI-generated, documentary style)
 
