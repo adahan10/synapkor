@@ -2,7 +2,7 @@
 
 **Try the job before you choose it.** *Synapkor* means "try the job" in Kyrgyz.
 
-Synapkor is a free career-exploration site for school and university students. Students spend a five-day "first week" in a career: a manager at a made-up local company sends one task a day, gives feedback, and on Friday the student gets a certificate. The site is in **English and Russian**, set in **Kyrgyzstan**.
+Synapkor is a career-exploration site for school and university students. The career test and day 1 of every career are free; the rest of the week is Premium (see below). Students spend a five-day "first week" in a career: a manager at a made-up local company sends one task a day, gives feedback, and on Friday the student gets a certificate. The site is in **English and Russian**, set in **Kyrgyzstan**.
 
 **Synapkor** — бесплатный сайт, где школьники и студенты могут неделю «поработать» в профессии, прежде чем её выбрать. Английский и русский языки.
 
@@ -20,6 +20,13 @@ Synapkor is a free career-exploration site for school and university students. S
 | Hands-on and outdoors | Civil engineer, Tour guide, Cook, Event manager, Electrician, Agronomist |
 
 Each week has five kinds of task: multiple choice (including visual choices), putting steps in order, calculations, short written replies (with a model answer to compare against), and a live CSS editor for the web developer week.
+
+## Free and Premium
+
+- **Free:** the career test, day 1 of all 28 careers, and where to study.
+- **Premium:** days 2 to 5, AI feedback on written tasks, and the certificate.
+- There is no real payment yet. "Try Premium free" turns on a demo pass saved in the browser, so the full product can be shown in schools. The price is not decided.
+- To make everything free again, set `PREMIUM_ON=false` in `index.html`.
 
 ## Guidance
 
