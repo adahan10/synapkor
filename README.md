@@ -43,6 +43,7 @@ Then open http://localhost:8000. Progress is saved in the browser's `localStorag
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
+- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for the top careers
 - `guidance.js`: interests test questions, career-to-interest codes and the universities list
 - `img/`: one photo per career (AI-generated, documentary style)
 
