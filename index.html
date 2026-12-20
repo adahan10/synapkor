@@ -490,6 +490,52 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 .certimg img{border-radius:14px;width:100%;height:auto}
 @media(max-width:560px){.certimg{grid-template-columns:minmax(0,1fr)}}
 
+/* stats strip + real-job panel */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:clamp(18px,2.6vw,30px) max(5vw,16px) clamp(18px,2.6vw,30px) clamp(16px,2vw,28px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(32px,4vw,52px)/1 var(--head);letter-spacing:-.03em;color:var(--brand)}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.ins>div{padding:20px 22px;border-radius:22px;background:var(--soft)}
+.ins .go{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.ins h4{margin:0 0 6px;font-size:16px}.ins ul{margin:0;padding-left:20px;line-height:1.65}
+@media(max-width:700px){.ins{grid-template-columns:1fr}}
+/* quick pick + show what you did */
+.qp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.qp{grid-template-columns:1fr}}
+.qpcard{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:#222;color:#fff}
+.qpcard img{width:100%;height:100%;object-fit:cover}
+.qpcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000c)}
+.qpcard span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}.qpcard b{display:block;font:700 24px var(--head)}
+.qpbtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.qpcount{color:var(--mute);font-size:14px}
+.cvbox{margin-top:28px;padding:20px 22px;border-radius:22px;background:var(--soft)}
+.cvbox blockquote{margin:8px 0 12px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:15px}
+/* check-in + class report */
+.checkin{margin-top:28px;padding:20px 22px;border-radius:22px;background:var(--soft)}
+.checkin p{margin:0 0 8px}.checkin .joy{margin-bottom:14px}
+.share,.classrep{margin-top:32px;padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--soft)}
+.share code{display:block;word-break:break-all;padding:12px;border-radius:12px;background:var(--card);margin:10px 0;font-size:13px}
+.classrep textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:14px;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.classrep table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.classrep th,.classrep td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.classrep .sum{font-weight:700;margin-top:14px}
+/* free + premium */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.plan{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.plan.prem{background:var(--ink);color:var(--bg)}
+.plan.prem .btn{background:var(--bg);color:var(--ink)}
+.plan h3{margin:0;font-size:24px}.plan .price{margin:0;opacity:.75}
+.plan ul{margin:8px 0 14px;padding-left:20px;line-height:1.7}
+.plan .btn{align-self:flex-start;margin-top:auto}
+.paywall{padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--soft);margin-top:8px}
+.paywall h3{margin-top:0}.paywall ul{line-height:1.7}
+.paywall .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.paywall .small{opacity:.75;font-size:14px}
+.lock{margin-left:6px;font-size:12px;opacity:.7}
 </style>
 </head>
 <body>
@@ -523,8 +569,19 @@ nav .links.haspill a[aria-current=page]{background:transparent}
         <a class="btn alt" href="#office" data-ru="Заглянуть в офис" data-ky="Кеңсени көрүү">See the office</a>
         <a class="btn alt" href="#test" data-ru="Не знаю, что выбрать: пройти тест" data-ky="Азырынча билбейсизби? Тест тапшырыңыз">Not sure yet? Take the test</a>
       </div>
-      <p class="small" data-ru="Бесплатно. Без регистрации. На кыргызском, русском и английском. Около часа в день." data-ky="Акысыз. Катталуунун кереги жок. Кыргыз, орус жана англис тилдеринде. Күнүнө болжол менен бир саат.">Free. No sign-up. In Kyrgyz, Russian and English. About an hour a day.</p>
+      <p class="small" data-ru="Тест и первый день каждой профессии бесплатно. Без регистрации. На кыргызском, русском и английском. Около часа в день." data-ky="Тест жана ар бир кесиптин биринчи күнү акысыз. Катталуунун кереги жок. Кыргыз, орус жана англис тилдеринде. Күнүнө болжол менен бир саат.">The test and day 1 of every career are free. No sign-up. In Kyrgyz, Russian and English. About an hour a day.</p>
     </div>
+  </div>
+  <div class="stats">
+    <div><b>28</b><span data-ru="профессий" data-ky="кесип">careers</span></div>
+    <div><b>5</b><span data-ru="дней в каждой неделе" data-ky="ар бир жумада күн">days in each week</span></div>
+    <div><b>3</b><span data-ru="языка" data-ky="тил">languages</span></div>
+    <div><b>7</b><span data-ru="минут на профтест" data-ky="мүнөттүк кесиптик тест">minute career test</span></div>
+  </div>
+  <div class="block rv">
+    <h2 data-ru="Быстрый выбор" data-ky="Тез тандоо">Quick pick</h2>
+    <p class="lead" data-ru="Смотрите профессии по одной и отмечайте интересные. Они сохранятся в ваш список." data-ky="Кесиптерди бирден карап, кызыктууларын белгилеңиз. Алар тизмеңизге сакталат.">See careers one at a time and mark the ones you like. They go to your saved list.</p>
+    <div class="qp" id="qp"></div>
   </div>
   <div class="block rv">
     <div class="headrow"><h2 data-ru="С чего начать" data-ky="Баштоо үчүн жакшы кесиптер">Good places to start</h2><a href="#careers" class="more" data-ru="Все 28 профессий" data-ky="Бардык 28 кесип">All 28 careers</a></div>
@@ -538,6 +595,17 @@ nav .links.haspill a[aria-current=page]{background:transparent}
     <li class="step"><span class="n" data-ru="Шаг 3" data-ky="3-кадам">Step 3</span><h3 data-ru="Получайте честный отзыв" data-ky="Ачык пикир алыңыз">Get honest feedback</h3><p data-ru="Руководитель говорит, что получилось, а что стоит попробовать снова." data-ky="Жетекчиңиз эмне жакшы чыкканын жана эмнени кайра аракет кылуу керектигин айтат.">Your manager tells you what worked and what to try again.</p></li>
     <li class="step"><span class="n" data-ru="Шаг 4" data-ky="4-кадам">Step 4</span><h3 data-ru="Решайте уверенно" data-ky="Ишенимдүү чечим кабыл алыңыз">Decide with confidence</h3><p data-ru="Пройдите неделю, получите сертификат и поймите, ваша ли это работа." data-ky="Жуманы бүтүрүп, сертификат алыңыз жана бул жумуш сизге туура келерин билиңиз.">Finish the week, get a certificate, and know if this job is for you.</p></li>
     </ol>
+  </div>
+  <div class="block rv" id="plans">
+    <h2 data-ru="Начните бесплатно" data-ky="Акысыз баштаңыз">Start free</h2>
+    <div class="plans">
+      <div class="plan"><h3 data-ru="Бесплатно" data-ky="Акысыз">Free</h3><p class="price" data-ru="Всегда" data-ky="Дайыма">Always</p>
+        <ul><li data-ru="Профтест (около 7 минут)" data-ky="Кесиптик тест (болжол менен 7 мүнөт)">The career test (about 7 minutes)</li><li data-ru="День 1 во всех 28 профессиях" data-ky="Бардык 28 кесиптин 1-күнү">Day 1 of all 28 careers</li><li data-ru="Где учиться в Кыргызстане" data-ky="Кыргызстанда кайда окуу керек">Where to study in Kyrgyzstan</li></ul>
+        <a class="btn" href="#test" data-ru="Пройти тест" data-ky="Тест тапшыруу">Take the test</a></div>
+      <div class="plan prem"><h3>Premium</h3><p class="price" data-ru="Цена скоро" data-ky="Баасы жакында">Price coming soon</p>
+        <ul><li data-ru="Полные пятидневные недели" data-ky="Толук беш күндүк жумалар">Full five-day weeks</li><li data-ru="Отзыв ИИ-руководителя на письменные задания" data-ky="Жазуу тапшырмаларына ИИ пикири">AI feedback on written tasks</li><li data-ru="Сертификат о пробной неделе" data-ky="Сынамык жума тууралуу сертификат">A certificate for each week</li></ul>
+        <div id="premstate"></div></div>
+    </div>
   </div>
   <div class="block rv daywrap">
     <div><h2 data-ru="Так выглядит рабочий день" data-ky="Жумуш күнү мындай көрүнөт">This is what a work day looks like</h2><p class="lead" data-ru="Руководитель присылает одно задание в день. Вы отвечаете, получаете честный отзыв и переходите к следующему дню." data-ky="Жетекчи күнүнө бир тапшырма жөнөтөт. Сиз жооп берип, ачык пикир алып, кийинки күнгө өтөсүз.">Your manager sends one task a day. You answer, get honest feedback, and move on to the next day.</p></div>
@@ -605,6 +673,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <h1 class="ph" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</h1>
   <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали." data-ky="Бардык жумаларыңыз, сертификаттарыңыз жана тест жыйынтыгыңыз бир жерде. Сынап көргөн кесиптериңизди салыштырыңыз.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
   <div id="mine"></div>
+  <div id="sharebox"></div>
 </div></section>
 
 <section class="view" data-view="schools" id="schools" hidden><div class="wrap">
@@ -612,6 +681,13 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <div class="split">
     <div><h3 data-ru="Школы и университеты" data-ky="Мектептер жана университеттер">Schools and universities</h3><p data-ru="Помогите каждому ученику выбрать профессию через настоящие задания на родном языке. Смотрите, какие профессии они пробуют и проходят до конца." data-ky="Ар бир окуучуга өз тилинде чыныгы тапшырмалар аркылуу кесип тандоого жардам бериңиз. Алар кайсы кесиптерди сынап, аягына чыгарарын көрүңүз.">Give every student career guidance with real tasks, in their own language. See which careers they try and finish.</p><a class="btn" href="#faq" data-ru="Как это работает для школ" data-ky="Мектептер үчүн кантип иштейт">How it works for schools</a></div>
     <div><h3 data-ru="Компании" data-ky="Компаниялар">Companies</h3><p data-ru="Превратите настоящую работу вашей команды в пробную неделю и познакомьтесь с мотивированными студентами ещё до выпуска. Мы ищем первых партнёров." data-ky="Командаңыздын чыныгы ишин сынамык жумага айландырып, мотивацияланган студенттер менен алар бүтүргөнгө чейин таанышыңыз. Биз биринчи өнөктөштөрдү издеп жатабыз.">Turn your team's real work into a trial week and meet motivated students before they graduate. We're looking for our first partners.</p><a class="btn" href="#faq" data-ru="Стать партнёром" data-ky="Өнөктөш болуу">Become a partner</a></div>
+  </div>
+  <div class="classrep">
+    <h2 style="margin-top:0" data-ru="Отчёт по классу" data-ky="Класс боюнча отчёт">Class report</h2>
+    <p data-ru="Попросите учеников открыть «Мой прогресс» и прислать вам свой код. Вставьте коды сюда, по одному в строке. Данные никуда не отправляются." data-ky="Окуучулардан «Менин прогрессим» бөлүмүн ачып, кодун жөнөтүүсүн сураныңыз. Коддорду бул жерге, ар бирин жаңы саптан коюңуз. Маалымат эч жакка жөнөтүлбөйт.">Ask your students to open My progress and send you their code. Paste the codes here, one per line. Nothing is sent anywhere.</p>
+    <textarea id="classin" aria-label="Student codes" placeholder="SYN1.…"></textarea>
+    <p><button type="button" id="classbtn" data-ru="Показать отчёт" data-ky="Отчётту көрсөтүү">Show report</button></p>
+    <div id="classout"></div>
   </div>
   <div class="medbox">
     <h2 data-ru="Практические навыки остаются в классе" data-ky="Чыныгы көндүмдөр класста үйрөнүлөт">Real skills stay in the classroom</h2>
@@ -624,7 +700,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   </div>
   <div class="faq" id="faq">
   <h2 data-ru="Вопросы" data-ky="Суроолор">Questions</h2>
-  <details><summary data-ru="Synapkor бесплатный?" data-ky="Synapkor акысызбы?">Is Synapkor free?</summary><p data-ru="Да. Для студентов пробные недели бесплатны. Школы и компании позже будут платить за свои инструменты." data-ky="Ооба. Студенттер үчүн сынамык жумалар акысыз. Мектептер жана компаниялар кийинчерээк өз куралдары үчүн төлөшөт.">Yes. Trials are free for students. Schools and companies will pay for their own tools later.</p></details>
+  <details><summary data-ru="Synapkor бесплатный?" data-ky="Synapkor акысызбы?">Is Synapkor free?</summary><p data-ru="Профтест и первый день каждой профессии бесплатны. Дни 2–5, отзыв ИИ и сертификат входят в Premium. Цену объявим позже, пока Premium можно попробовать бесплатно." data-ky="Кесиптик тест жана ар бир кесиптин биринчи күнү акысыз. 2–5-күндөр, ИИ пикири жана сертификат Premium'га кирет. Баасы кийин жарыяланат, азырынча Premium акысыз сынап көрсөңүз болот.">The career test and day 1 of every career are free. Days 2 to 5, AI feedback and the certificate are Premium. The price will be announced later; for now you can try Premium free.</p></details>
   <details><summary data-ru="Нужен ли опыт?" data-ky="Тажрыйба керекпи?">Do I need any experience?</summary><p data-ru="Нет. Каждая неделя начинается с нуля и объясняет всё, что нужно для заданий." data-ky="Жок. Ар бир жума нөлдөн башталат жана тапшырмалар үчүн керектүү нерселердин баарын түшүндүрөт.">No. Each week starts from zero and explains everything you need for the tasks.</p></details>
   <details><summary data-ru="Какие профессии можно попробовать?" data-ky="Кайсы кесиптерди сынап көрсөм болот?">Which careers can I try?</summary><p data-ru="28 профессий в шести группах: технологии, медицина, бизнес и финансы, творчество, работа с людьми, а также работа руками и на природе. От программиста, врача и юриста до учителя, повара и гида. Пройдите несколько и сравните, что понравилось больше.">28 careers in six groups: technology, health, business and finance, creative, people, and hands-on and outdoors. From programmer, doctor and lawyer to teacher, cook and tour guide. Try a few and compare which one you enjoyed most.</p></details>
   <details><summary data-ru="Чем это отличается от Forage?" data-ky="Forageдан эмнеси менен айырмаланат?">How is this different from Forage?</summary><p data-ru="Forage помогает устроиться в крупные компании. Synapkor помогает сначала выбрать профессию: он на русском и английском, создан для школьников и студентов и включает такие профессии, как медсестра.">Forage helps you get hired by big companies. Synapkor helps you choose a career in the first place: it's in English and Russian, built for school and university students, and includes jobs like nursing.</p></details>
@@ -637,6 +713,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="careers.js"></script>
 <script src="guidance.js"></script>
+<script src="insights.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане." data-ky="Тандаардан мурун жумушту сынап көрүңүз. Окуучулар үчүн акысыз. Кыргызстанда жасалган.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
   <nav aria-label="Footer"><b data-ru="Ученикам" data-ky="Окуучуларга">Students</b><a href="#test" data-ru="Профтест" data-ky="Кесиптик тест">Career test</a><a href="#careers" data-ru="Профессии" data-ky="Кесиптер">Careers</a><a href="#me" class="melink" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</a></nav>
@@ -838,6 +915,23 @@ nurse:{img:'nurse',co:["City Clinic","Городская клиника"],about:
 const order=['web','design','market','acc','nurse'];
 Object.assign(C,window.MORE||{});order.push(...(window.MORE_ORDER||[]));
 const X=window.EXTRA||{level:{},skills:{},model:{}};
+// ---------- free + premium ----------
+// Free: the career test and day 1 of every career. Premium: days 2 to 5, AI feedback and the certificate.
+// No real payment yet: "Try Premium free" turns on a demo pass saved in this browser.
+const PREMIUM_ON=true;                 // set to false to make everything free again
+const isPrem=()=>!PREMIUM_ON||!!st.prem;
+const locked=i=>!isPrem()&&i>0;
+const LOCK=`<span class="lock" aria-label="Premium">🔒</span>`;
+function paywall(){return `<div class="paywall"><h3>${t('Day 1 is free. Days 2 to 5 are Premium','День 1 бесплатный. Дни 2–5 — в Premium','1-күн акысыз. 2–5-күндөр Premium менен')}</h3>
+  <p>${t("You've seen what this job is like. Premium opens the rest of the week:",'Вы уже увидели, какова эта работа. Premium открывает всю неделю:','Бул жумуштун кандай экенин көрдүңүз. Premium жуманын калганын ачат:')}</p>
+  <ul><li>${t('Days 2 to 5 of all 28 careers','Дни 2–5 во всех 28 профессиях','Бардык 28 кесиптин 2–5-күндөрү')}</li><li>${t('AI feedback from your manager on written tasks','Отзыв ИИ-руководителя на письменные задания','Жазуу тапшырмаларына жетекчиден ИИ пикири')}</li><li>${t('Your certificate at the end of the week','Сертификат в конце недели','Жуманын аягында сертификат')}</li></ul>
+  <p class="small">${t('Payments are not open yet and the price will be announced later. For now you can try Premium free.','Оплата пока не открыта, цену объявим позже. Пока Premium можно попробовать бесплатно.','Төлөм азырынча ачыла элек, баасы кийин жарыяланат. Азырынча Premium акысыз сынап көрсөңүз болот.')}</p>
+  <div class="row"><button type="button" data-prem="on">${t('Try Premium free','Попробовать Premium бесплатно','Premium акысыз сынап көрүү')}</button><button type="button" class="btn alt" data-day0>${t('Back to day 1','Назад к дню 1','1-күнгө кайтуу')}</button></div></div>`}
+function premState(){const b=document.getElementById('premstate');if(!b)return;b.innerHTML=isPrem()&&PREMIUM_ON?`<p>${t('Premium demo is on in this browser.','Демо Premium включено в этом браузере.','Бул браузерде Premium демосу күйүк.')}</p><button type="button" class="btn alt" data-prem="off">${t('Turn off the demo','Выключить демо','Демону өчүрүү')}</button>`:`<button type="button" data-prem="on">${t('Try Premium free','Попробовать Premium бесплатно','Premium акысыз сынап көрүү')}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prem],[data-day0]');if(!b)return;
+  if(b.dataset.day0!==undefined){prog(st.car).cur=0;save();render();return}
+  st.prem=b.dataset.prem==='on';save();toast(st.prem?t('Premium demo is on','Демо Premium включено','Premium демосу күйдү'):t('Premium demo is off','Демо Premium выключено','Premium демосу өчтү'));
+  render();premState();if(location.hash.startsWith('#career/'))careerPage(location.hash.slice(8))});
 // AI feedback on written tasks. Empty AI_URL = turned off, the site works as before.
 const AI_URL='';                 // e.g. 'https://synapkor-feedback.YOURNAME.workers.dev'
 // which written tasks use it (career:dayIndex). Doctor and nurse stay off until a medical professional reviews them.
@@ -892,11 +986,12 @@ function render(){
   tabs();progress();
   document.getElementById('sco').textContent=L(c.co)+' · '+L(c.about);
   document.getElementById('srole').textContent=L(c.role);
-  document.getElementById('dlist').innerHTML=c.days.map((x,i)=>`<button type="button" data-i="${i}" aria-current="${i===P.cur}">${L(x.t)}<span class="ok">${P.done.includes(i)?'✓':''}</span></button>`).join('');
+  document.getElementById('dlist').innerHTML=c.days.map((x,i)=>`<button type="button" data-i="${i}" aria-current="${i===P.cur}">${L(x.t)}${locked(i)?LOCK:''}<span class="ok">${P.done.includes(i)?'✓':''}</span></button>`).join('');
   const initial=L(c.mgr).trim()[0];
   const msg=x=>`<div class="msg"><span class="av">${initial}</span><div><small>${L(c.mgr)}</small><p>${x}</p></div></div>`;
   const send=t('Send','Отправить');
   let h=KYNOTE()+(c.draft?`<div class="draftnote">${t('Draft: not yet reviewed by medical professionals. For exploring the job only, not medical training or advice.','Черновик: ещё не проверен медиками. Только для знакомства с профессией, это не медицинское обучение и не совет.')}</div>`:c.note?`<div class="draftnote">${L(c.note)}</div>`:'');
+  if(locked(P.cur)){const box=document.getElementById('day');box.innerHTML=h+paywall();seen();return}
   if(d.type==='final'){
     h+=`<h3>${t('Your week is done','Ваша неделя завершена')}</h3>${msg(t('You finished every task this week. Write your name for the certificate.','Вы выполнили все задания этой недели. Напишите имя для сертификата.'))}
     <label for="nm"><b>${t('Your full name','Ваше полное имя')}</b></label><div class="row" style="margin:8px 0 12px"><input type="text" id="nm" autocomplete="name"><button id="check">${t('Get certificate','Получить сертификат')}</button></div>
@@ -936,7 +1031,7 @@ function render(){
     if(d.type==='write'){const a=$('ans').value.trim();if(a.split(/\s+/).filter(Boolean).length<d.min)return[0,t('Write a bit more: at least two full sentences.','Напишите чуть больше: хотя бы два полных предложения.')];
       if(d.bad&&d.bad[0].test(a))return[0,L(d.bad[1])];if(d.need&&!d.need[0].test(a))return[0,L(d.need[1])];
       // the quick rules passed: ask the AI manager, or keep the normal reply if it can't answer
-      const ai=await aiFeedback(st.car+':'+P.cur,d,a);return ai||[1,L(d.ok)]}
+      const ai=isPrem()?await aiFeedback(st.car+':'+P.cur,d,a):null;return ai||[1,L(d.ok)]}
     if(d.type==='css'){const cs=getComputedStyle($('pv'));const o=cs.backgroundColor.replace(/\s/g,'')==='rgb(255,107,44)',r=parseFloat(cs.borderTopLeftRadius)>=20;
       return o&&r?[1,t("Perfect, that's exactly what we wanted. Pushing it live!","Отлично, именно то, что нужно. Выкладываем на сайт!")]:[0,t('Almost. ','Почти. ')+(o?'':t('The colour should be exactly #ff6b2c. ','Цвет должен быть ровно #ff6b2c. '))+(r?'':t('It still needs border-radius: 999px.','Ещё нужен border-radius: 999px.'))]}
   };
@@ -1081,6 +1176,7 @@ function countUp(root){if(calmM())return;root.querySelectorAll('.tiles b').forEa
 const calmM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function mine(){
   const box=document.getElementById('mine');if(!box)return;
+  const sb=document.getElementById('sharebox');if(sb)sb.innerHTML=shareHtml();
   const tried=order.filter(k=>(st.p[k]&&st.p[k].done.length));
   const fin=tried.filter(k=>st.p[k].done.length===5),s=scores();
   const fav=st.fav||[],used=!!(tried.length||s||fav.length);document.querySelectorAll('.melink').forEach(a=>a.hidden=!used);
@@ -1106,6 +1202,62 @@ function mine(){
 }
 // ---------- saved careers, related careers, confidence, streaks, badges ----------
 const pcard=k=>`<a class="pc" href="#career/${k}"><img src="img/${C[k].img}.jpg" alt="" loading="lazy"><span><b>${esc(L(C[k].tab))}</b><small>${esc(L(C[k].co))}</small></span></a>`;
+function insightHtml(k){
+  const I=(window.INSIGHTS||{})[k];if(!I)return'';
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>`;
+  return `<h2>${t('The real job','Настоящая работа','Чыныгы жумуш')}</h2><p class="lead">${esc(L(I.day))}</p>
+  <div class="ins"><div><h4>${t("You'll probably like it if you enjoy","Вам, скорее всего, понравится, если вы любите","Сизге жагышы мүмкүн, эгер сиз жакшы көрсөңүз")}</h4>${li(I.like)}</div>
+  <div><h4>${t('The hard parts','Сложности','Кыйынчылыктары')}</h4>${li(I.hard)}</div>
+  <div class="go"><h4>${t('How to start now','С чего начать уже сейчас','Азыр эмнеден баштоо керек')}</h4>${li(I.start)}</div></div>`;
+}
+// ---------- one-minute check-in + teacher codes (no server: data stays in the browser) ----------
+const CHG=[["Yes, I'm more sure about it","Да, теперь я увереннее","Ооба, азыр көбүрөөк ишенем"],["Yes, it's not for me","Да, это не для меня","Ооба, бул мен үчүн эмес"],["No change","Ничего не изменилось","Эч нерсе өзгөргөн жок"]];
+const REC=[["Yes","Да","Ооба"],["Maybe","Возможно","Балким"],["No","Нет","Жок"]];
+const pickRow=(list,attr,cur)=>`<div class="joy">${list.map((o,i)=>`<button type="button" ${attr}="${i+1}" aria-pressed="${cur===i+1}">${esc(L(o))}</button>`).join('')}</div>`;
+function checkHtml(k){const P=prog(k);return `<div class="checkin" data-ck="${k}"><h4 style="margin:0 0 10px">${t('One-minute check-in','Опрос на одну минуту','Бир мүнөттүк сурамжылоо')}</h4>
+  <p>${t('Did trying this job change what you want to study?','Изменила ли эта проба ваши планы на учёбу?','Бул сыноо окуу пландарыңызды өзгөрттүбү?')}</p>${pickRow(CHG,'data-chg',P.chg)}
+  <p>${t('Would you tell a friend to try Synapkor?','Посоветуете Synapkor другу?','Synapkorду досуңузга сунуштайсызбы?')}</p>${pickRow(REC,'data-rec',st.rec)}
+  ${P.chg&&st.rec?`<p class="small">${t('Thanks! Your teacher sees this when you share your code in My progress.','Спасибо! Учитель увидит это, когда вы отправите код из раздела «Мой прогресс».','Рахмат! Мугалимиңиз муну «Менин прогрессим» бөлүмүнөн кодуңузду жөнөткөндө көрөт.')}</p>`:''}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chg],[data-rec]');if(!b)return;const k=b.closest('[data-ck]').dataset.ck;
+  if(b.dataset.chg)prog(k).chg=+b.dataset.chg;else st.rec=+b.dataset.rec;save();careerPage(k)});
+const enc=o=>'SYN1.'+btoa(encodeURIComponent(JSON.stringify(o)));
+const dec=x=>{try{x=x.trim();if(!x.startsWith('SYN1.'))return null;return JSON.parse(decodeURIComponent(atob(x.slice(5))))}catch(e){return null}};
+function myCode(){const s=scores(),c={};order.forEach(k=>{const P=st.p[k];if(P&&P.done.length)c[k]=[P.done.length,P.joy||0,P.chg||0]});
+  return enc({n:st.name||'',r:s?TY.slice().sort((a,b)=>s[b]-s[a]).slice(0,3).join(''):'',c,rec:st.rec||0})}
+function shareHtml(){return `<div class="share"><h3 style="margin-top:0">${t('Share with your teacher','Отправить учителю','Мугалимиңизге жөнөтүү')}</h3>
+  <p>${t('Copy this code and send it to your teacher (for example in Telegram). It holds your name, careers tried and check-in answers, nothing else.','Скопируйте этот код и отправьте учителю (например, в Telegram). В нём только имя, профессии и ответы на опрос.','Бул кодду көчүрүп, мугалимиңизге жөнөтүңүз (мисалы, Telegram аркылуу). Анда атыңыз, сыналган кесиптер жана сурамжылоо жооптору гана бар.')}</p>
+  <label for="shname"><b>${t('Your name','Ваше имя','Атыңыз')}</b></label><div class="row" style="margin:6px 0 4px"><input type="text" id="shname" autocomplete="name" value="${esc(st.name||'')}"></div>
+  <code id="mycode">${esc(myCode())}</code><button type="button" id="copycode">${t('Copy my code','Скопировать код','Кодду көчүрүү')}</button></div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='shname')return;st.name=e.target.value.trim();save();document.getElementById('mycode').textContent=myCode()});
+document.addEventListener('click',e=>{if(e.target.id!=='copycode')return;const v=document.getElementById('mycode').textContent;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('Code copied','Код скопирован','Код көчүрүлдү'))).catch(()=>toast(t('Select the code and copy it','Выделите код и скопируйте','Кодду белгилеп көчүрүңүз')))});
+function classReport(){const box=document.getElementById('classout');const rows=document.getElementById('classin').value.split(/\s+/).map(dec).filter(Boolean);
+  if(!rows.length){box.innerHTML=`<p>${t('No valid codes yet. Each code starts with SYN1.','Пока нет верных кодов. Каждый код начинается с SYN1.','Азырынча туура код жок. Ар бир код SYN1. менен башталат.')}</p>`;return}
+  const chg=rows.filter(r=>Object.values(r.c||{}).some(v=>v[2]===1||v[2]===2)).length,rec=rows.filter(r=>r.rec===1).length;
+  box.innerHTML=`<table><thead><tr><th>${t('Student','Ученик','Окуучу')}</th><th>${t('Careers tried','Профессий','Кесиптер')}</th><th>${t('Weeks finished','Недель пройдено','Бүткөн жумалар')}</th><th>${t('Interest code','Код интересов','Кызыкчылык коду')}</th><th>${t('Plans changed','Планы изменились','Пландар өзгөрдү')}</th></tr></thead><tbody>${rows.map(r=>{const v=Object.entries(r.c||{});return `<tr><td>${esc(r.n||'—')}</td><td>${v.map(([k])=>C[k]?esc(L(C[k].tab)):'').filter(Boolean).join(', ')||'—'}</td><td>${v.filter(([,x])=>x[0]===5).length}</td><td>${esc(r.r||'—')}</td><td>${v.some(([,x])=>x[2]===1||x[2]===2)?t('Yes','Да','Ооба'):'—'}</td></tr>`}).join('')}</tbody></table>
+  <p class="sum">${t(`${rows.length} students · ${chg} say a trial changed their study plans · ${rec} would tell a friend`,`Учеников: ${rows.length} · у ${chg} проба изменила планы · ${rec} посоветуют другу`,`Окуучулар: ${rows.length} · ${chg} окуучунун пландары өзгөрдү · ${rec} досуна сунуштайт`)}</p>`}
+// ---------- quick pick: one career at a time, keep the ones you like ----------
+let qpI=0;
+function qpRender(){const box=document.getElementById('qp');if(!box)return;const seen=st.qp||{};
+  const left=order.filter(k=>C[k]&&!(k in seen));const liked=order.filter(k=>seen[k]===1);
+  if(!left.length){box.innerHTML=`<div><h3>${t("You've seen every career","Вы посмотрели все профессии","Бардык кесиптерди көрдүңүз")}</h3><p>${t('You liked','Вам понравились','Сизге жакты')}: ${liked.map(k=>`<a href="#career/${k}">${esc(L(C[k].tab))}</a>`).join(', ')||'—'}</p><button type="button" class="btn alt" data-qp="reset">${t('Start again','Начать заново','Кайра баштоо')}</button></div>`;return}
+  const k=left[qpI%left.length],c=C[k];
+  box.innerHTML=`<div class="qpcard"><img src="img/${c.img}.jpg" alt=""><span><b>${esc(L(c.tab))}</b><small>${esc(L(c.co))} · ${esc(L(c.about))}</small></span></div>
+  <div><p class="lead" style="margin-top:0">${t('Would you like to try this job?','Хотели бы попробовать эту работу?','Бул жумушту сынап көргүңүз келеби?')}</p>
+  <div class="qpbtns"><button type="button" class="btn alt" data-qp="0">${t('Not for me','Не моё','Мага эмес')}</button><button type="button" data-qp="1">♥ ${t('Interested','Интересно','Кызыктуу')}</button><a class="btn alt" href="#career/${k}">${t('Open','Открыть','Ачуу')}</a></div>
+  <p class="qpcount">${t(`${order.length-left.length} of ${order.length} seen · ${liked.length} liked, saved to your list`,`Просмотрено ${order.length-left.length} из ${order.length} · понравилось ${liked.length}, сохранены в ваш список`,`${order.length} кесиптен ${order.length-left.length} көрүлдү · ${liked.length} жакты, тизмеңизге сакталды`)}</p></div>`;
+  box.dataset.k=k}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qp]');if(!b)return;const box=document.getElementById('qp');
+  if(b.dataset.qp==='reset'){st.qp={};save();qpRender();return}
+  const k=box.dataset.k,v=+b.dataset.qp;st.qp=st.qp||{};st.qp[k]=v;
+  if(v===1){st.fav=st.fav||[];if(!st.fav.includes(k))st.fav.push(k)}save();qpRender();cards()});
+// ---------- show what you did: lines for a CV, a university application and an interview ----------
+function cvHtml(k){const P=prog(k),c=C[k],n=P.done.length,sk=skills(k).slice(0,3).join(', ');
+  const cv=t(`Completed ${n} of 5 days of the Synapkor ${L(c.role).toLowerCase()} career trial (${new Date().getFullYear()}), a free online work simulation${sk?`; practised ${sk}`:''}.`,`Прошёл(а) ${n} из 5 дней пробной недели Synapkor по профессии «${L(c.role)}» (${new Date().getFullYear()}), бесплатная онлайн-симуляция работы${sk?`; навыки: ${sk}`:''}.`);
+  const talk=t(`To check if ${L(c.tab).toLowerCase()} suits me, I tried a week of real tasks on Synapkor. One task was "${L(c.days[0].h||c.days[0].t)}".`,`Чтобы понять, подходит ли мне профессия «${L(c.tab)}», я неделю выполнял(а) реальные задания на Synapkor. Одно из заданий: «${L(c.days[0].h||c.days[0].t)}».`);
+  return `<div class="cvbox"><h4 style="margin:0 0 6px">${t('Show what you did','Покажите, что вы сделали','Эмне кылганыңызды көрсөтүңүз')}</h4>
+  <p class="small" style="margin:0">${t('For your CV, under activities (not work experience):','Для резюме, в разделе «Активности» (не «Опыт работы»):','Резюме үчүн, «Иш-аракеттер» бөлүмүнө (иш тажрыйбасы эмес):')}</p><blockquote>${esc(cv)}</blockquote>
+  <p class="small" style="margin:0">${t('For an interview or a university essay:','Для собеседования или эссе в вуз:','Маек же ЖОЖго эссе үчүн:')}</p><blockquote>${esc(talk)}</blockquote>
+  <p class="small" style="margin:0">${t('It was a trial on a made-up company, so call it a simulation, not a job.','Это была проба в вымышленной компании, поэтому называйте её симуляцией, а не работой.','Бул ойдон чыгарылган компаниядагы сыноо болчу, ошондуктан аны жумуш эмес, симуляция деп атаңыз.')}</p></div>`}
 function relHtml(k){
   if(!G||!G.code[k])return'';const c=G.code[k];
   const same=order.filter(o=>o!==k&&G.code[o]&&G.code[o][0]===c[0]);
@@ -1194,6 +1346,7 @@ function setLang(l){
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 document.getElementById('ctabs').addEventListener('change',e=>setCar(e.target.value));
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;cards()}});
+document.getElementById('classbtn').addEventListener('click',classReport);
 document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;prog(st.car).cur=+b.dataset.i;save();render()});
 if(!C[st.car])st.car='web';
 // ---------- pages ("rooms") ----------
@@ -1213,14 +1366,17 @@ function careerPage(k){
       <div class="cprow"><a class="btn" href="#work/${k}">${go}</a><button type="button" class="btn alt fav" data-fav="${k}" aria-pressed="${(st.fav||[]).includes(k)}">${(st.fav||[]).includes(k)?'♥ '+t('Saved','Сохранено','Сакталды'):'♡ '+t('Save','Сохранить','Сактоо')}</button></div>
       ${n===0?confBox(P.conf0,'cv0',t('Before you start: how sure are you that this job fits you?','Перед началом: насколько вы уверены, что эта работа вам подходит?','Баштоодон мурун: бул жумуш сизге туура келерине канчалык ишенесиз?')):''}
       <h2>${t('Your five days','Ваши пять дней')}</h2>
-      <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
+      <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}${locked(i)?LOCK:''}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
+      ${n?checkHtml(k):''}${n?cvHtml(k):''}
       ${sk.length?`<h2>${t('Skills you practise','Навыки, которые вы тренируете')}</h2><div class="sk">${sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      ${insightHtml(k)}
       ${relHtml(k)}
     </div>
     <aside class="cpside"><img src="img/${c.img}.jpg" width="1200" height="896" alt="">${uniHtml(k)}</aside>
   </div>`;
 }
 function homeRender(){
+  premState();qpRender();
   const c=C.web,d=c.days[1],P=prog('web');
   const box=document.getElementById('demo');if(!box)return;
   box.innerHTML=`<div class="dtop"><span>${esc(L(c.co))}</span><span>${t('Web developer · Day 2 of 5','Веб-разработчик · День 2 из 5','Веб-иштеп чыгуучу · 5 күндүн 2-күнү')}</span></div>
