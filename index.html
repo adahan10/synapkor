@@ -637,6 +637,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="careers.js"></script>
 <script src="guidance.js"></script>
+<script src="ky-tasks.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане." data-ky="Тандаардан мурун жумушту сынап көрүңүз. Окуучулар үчүн акысыз. Кыргызстанда жасалган.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
   <nav aria-label="Footer"><b data-ru="Ученикам" data-ky="Окуучуларга">Students</b><a href="#test" data-ru="Профтест" data-ky="Кесиптик тест">Career test</a><a href="#careers" data-ru="Профессии" data-ky="Кесиптер">Careers</a><a href="#me" class="melink" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</a></nav>
@@ -656,6 +657,41 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   // keep the progress dashboard in step with every change
   try{mine()}catch(e){}};
 const KY={
+"This week is a draft. Medical professionals have not reviewed it yet. A trial shows what the job is like. It does not replace training or a licence.":"Бул жума — долбоор. Медиктер аны азырынча текшере элек. Сынамык жума кесип кандай экенин көрсөтөт, бирок окууну же лицензияны алмаштырбайт.",
+"Draft: not yet reviewed by medical professionals. For exploring the job only, not medical training or advice.":"Долбоор: медиктер азырынча текшере элек. Кесип менен таанышуу үчүн гана, медициналык окуу же кеңеш эмес.",
+"You finished every task this week. Write your name for the certificate.":"Бул жумадагы бардык тапшырмаларды аткардыңыз. Сертификат үчүн атыңызды жазыңыз.",
+"Accept ride":"Заказды кабыл алуу",
+"Your reply":"Сиздин жообуңуз",
+"Profit, som":"Пайда, сом",
+"Change":"Өзгөртүңүз:",
+"to":"→",
+"Add":"Кошуңуз:",
+"CSS editor":"CSS редактору",
+"Fresh fruit, delivered":"Жаңы жемиштер, жеткирүү менен",
+"Order by 10:00, get it the same day.":"Саат 10:00гө чейин заказ бериңиз, ошол эле күнү алыңыз.",
+"Sign up":"Катталуу",
+"Finish Monday to Thursday first. You are close!":"Адегенде дүйшөмбүдөн бейшембиге чейинки күндөрдү аткарыңыз. Аз калды!",
+"Write a bit more: at least two full sentences.":"Бир аз көбүрөөк жазыңыз: жок дегенде эки толук сүйлөм.",
+"Perfect, that's exactly what we wanted. Pushing it live!":"Мыкты, так ушуну каалаганбыз. Сайтка чыгарабыз!",
+"Almost. ":"Дээрлик. ",
+"The colour should be exactly #ff6b2c. ":"Түс так #ff6b2c болушу керек. ",
+"It still needs border-radius: 999px.":"Дагы border-radius: 999px керек.",
+"Your manager is reading your reply…":"Жетекчиңиз жообуңузду окуп жатат…",
+"Entry to most universities in Kyrgyzstan is through the national test (ORT). Programmes, fees, deadlines and required scores change every year, so check each university's official website and talk to its admissions office.":"Кыргызстандагы көпчүлүк университеттерге жалпы республикалык тест (ЖРТ) аркылуу тапшырышат. Программалар, акылар, мөөнөттөр жана керектүү баллдар жыл сайын өзгөрөт, ошондуктан ар бир университеттин расмий сайтын текшерип, кабыл алуу бөлүмү менен сүйлөшүңүз.",
+"first try":"биринчи аракетте",
+"Excellent: you solved every task first time. You think the way people in this job think.":"Эң сонун: бардык тапшырмаларды биринчи аракетте чечтиңиз. Сиз бул кесиптеги адамдардай ой жүгүртөсүз.",
+"Good: you got most tasks right, and learned from the others. That is exactly how a real first week goes.":"Жакшы: көпчүлүк тапшырмаларды туура аткардыңыз, калгандарынан үйрөндүңүз. Чыныгы биринчи жума так ушундай өтөт.",
+"This week was hard for you. That is normal at the start, and it also tells you something useful.":"Бул жума сизге оор болду. Башында бул кадимки нерсе, жана ал сизге пайдалуу бир нерсени айтат.",
+"Tap how much you enjoyed the week to get your personal advice.":"Жеке кеңешиңизди алуу үчүн жума сизге канчалык жакканын белгилеңиз.",
+"Strong match: you enjoyed it and you are good at it. Next step: look at the universities below, find a course or club, and ask someone who does this job to show you a real day.":"Күчтүү дал келүү: сизге жакты жана колуңуздан келет. Кийинки кадам: төмөндөгү университеттерди карап, курс же ийрим таап, бул кесиптеги адамдан чыныгы иш күнүн көрсөтүүсүн сураныңыз.",
+"You enjoyed it, and that matters most. The skills can be learned: take a beginner course and try this week again in a month.":"Сизге жакты, бул эң маанилүүсү. Көндүмдөрдү үйрөнсө болот: баштапкы курстан өтүп, бир айдан кийин бул жуманы кайра сынап көрүңүз.",
+"You are good at this, but it did not feel right. Try a related career that uses the same strengths":"Колуңуздан келет, бирок жүрөгүңүзгө жаккан жок. Ошол эле күчтүү жактарды колдонгон окшош кесипти сынап көрүңүз",
+"This is probably not your field, and finding that out in one week is a real win. Take the interests test above or try a different career.":"Бул, балким, сиздин тармак эмес, жана муну бир жумада билүү чыныгы жеңиш. Жогорудагы кызыкчылыктар тестин тапшырыңыз же башка кесипти сынап көрүңүз.",
+"Mixed feelings. Try one more career from the same group and compare how each week felt.":"Аралаш сезимдер. Ошол эле топтон дагы бир кесипти сынап, ар бир жума кандай сезилгенин салыштырыңыз.",
+"Match with your interests test":"Кызыкчылыктар тестиңиз менен дал келүү",
+"Enjoyment":"Жаккандыгы",
+"1 = not at all, 5 = loved it":"1 = такыр жакпады, 5 = абдан жакты",
+
 'Send': 'Жөнөтүү',
 'Next day': 'Кийинки күн',
 'Your week is done': 'Жумаңыз бүттү',
@@ -733,7 +769,7 @@ const KY={
 // three languages: Kyrgyz falls back to Russian where no translation exists yet
 const t=(en,ru,ky)=>st.lang==='ru'?ru:st.lang==='ky'?(ky??KY[en]??ru):en;
 const L=v=>Array.isArray(v)?t(v[0],v[1],v[2]):v;
-const KYNOTE=()=>st.lang==='ky'?`<p class="kynote">Бул кесиптин тапшырмалары азырынча орус тилинде. Кыргызча котормосу даярдалууда.</p>`:'';
+const KYNOTE=(k=st.car)=>st.lang==='ky'&&!(C[k]&&C[k].kyAll)?`<p class="kynote">Бул кесиптин тапшырмалары азырынча орус тилинде. Кыргызча котормосу даярдалууда.</p>`:'';
 
 const tr=[...document.querySelectorAll('[data-ru]')];tr.forEach(el=>el.dataset.en=el.innerHTML);
 const alts=[...document.querySelectorAll('[data-ru-alt]')];alts.forEach(el=>el.dataset.enAlt=el.alt);
@@ -837,6 +873,13 @@ nurse:{img:'nurse',co:["City Clinic","Городская клиника"],about:
 };
 const order=['web','design','market','acc','nurse'];
 Object.assign(C,window.MORE||{});order.push(...(window.MORE_ORDER||[]));
+// Kyrgyz task text (ky-tasks.js): add it as the third language next to EN and RU
+(function addKy(){const KT=window.KYT||{},KR=window.KYRE||{};
+  const pair=v=>Array.isArray(v)&&v.length>=2&&typeof v[0]==='string'&&typeof v[1]==='string';
+  const put=(o,key,v)=>{if(v==null)return;const cur=o[key];if(typeof v==='string'){if(pair(cur))o[key]=[cur[0],cur[1],v]}else if(Array.isArray(v)&&Array.isArray(cur))v.forEach((x,i)=>put(cur,i,x));else if(typeof v==='object'&&cur&&typeof cur==='object')for(const k in v)put(cur,k,v[k])};
+  for(const k in KT){if(!C[k])continue;for(const f in KT[k])put(C[k],f,KT[k][f]);C[k].kyAll=1;
+    const re=KR[k];if(re)(C[k].days||[]).forEach(d=>['bad','need'].forEach(f=>{if(re[f]&&d[f]&&d[f][0] instanceof RegExp)d[f][0]=new RegExp(d[f][0].source+'|'+re[f],'i')}))}
+})();
 const X=window.EXTRA||{level:{},skills:{},model:{}};
 // AI feedback on written tasks. Empty AI_URL = turned off, the site works as before.
 const AI_URL='';                 // e.g. 'https://synapkor-feedback.YOURNAME.workers.dev'
@@ -1207,7 +1250,7 @@ function careerPage(k){
     <div class="cpmain">
       <p class="cpcat">${L(CATS[c.cat])}</p>
       <h1>${esc(L(c.tab))}</h1>
-      <p class="lead">${st.lang==='ky'?`<b>${esc(L(c.co))}</b> (${esc(L(c.about))}): ${esc(L(c.role))}. Жетекчиңиз: ${esc(L(c.mgr))}.`:`${t('You join','Вы работаете в')} <b>${esc(L(c.co))}</b>, ${esc(L(c.about))}, ${t('as','как')} ${esc(L(c.role)).toLowerCase()}. ${t('Your manager is','Ваш руководитель —')} ${esc(L(c.mgr))}.`}</p>${KYNOTE()}
+      <p class="lead">${st.lang==='ky'?`<b>${esc(L(c.co))}</b> (${esc(L(c.about))}): ${esc(L(c.role))}. Жетекчиңиз: ${esc(L(c.mgr))}.`:`${t('You join','Вы работаете в')} <b>${esc(L(c.co))}</b>, ${esc(L(c.about))}, ${t('as','как')} ${esc(L(c.role)).toLowerCase()}. ${t('Your manager is','Ваш руководитель —')} ${esc(L(c.mgr))}.`}</p>${KYNOTE(k)}
       <dl class="facts2"><div><dt>${t('Level','Уровень')}</dt><dd>${lvl(k)}</dd></div><div><dt>${t('Time','Время')}</dt><dd>${t('5 days, about 1 hour a day','5 дней, около часа в день')}</dd></div><div><dt>${t('Progress','Прогресс')}</dt><dd>${n===5?t('Finished','Пройдено'):t(n+' of 5 days','Дней: '+n+' из 5','Күндөр: '+n+'/5')}</dd></div></dl>
       ${c.draft?`<p class="warn">${t('This week is a draft. Medical professionals have not reviewed it yet. A trial shows what the job is like. It does not replace training or a licence.','Эта неделя — черновик, медики её ещё не проверили. Пробная неделя показывает, какова работа, но не заменяет обучение и лицензию.')}</p>`:''}
       <div class="cprow"><a class="btn" href="#work/${k}">${go}</a><button type="button" class="btn alt fav" data-fav="${k}" aria-pressed="${(st.fav||[]).includes(k)}">${(st.fav||[]).includes(k)?'♥ '+t('Saved','Сохранено','Сакталды'):'♡ '+t('Save','Сохранить','Сактоо')}</button></div>
