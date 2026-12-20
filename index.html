@@ -490,6 +490,18 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 .certimg img{border-radius:14px;width:100%;height:auto}
 @media(max-width:560px){.certimg{grid-template-columns:minmax(0,1fr)}}
 
+/* stats strip + real-job panel */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:clamp(18px,2.6vw,30px) max(5vw,16px) clamp(18px,2.6vw,30px) clamp(16px,2vw,28px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(32px,4vw,52px)/1 var(--head);letter-spacing:-.03em;color:var(--brand)}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.ins>div{padding:20px 22px;border-radius:22px;background:var(--soft)}
+.ins .go{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.ins h4{margin:0 0 6px;font-size:16px}.ins ul{margin:0;padding-left:20px;line-height:1.65}
+@media(max-width:700px){.ins{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -525,6 +537,12 @@ nav .links.haspill a[aria-current=page]{background:transparent}
       </div>
       <p class="small" data-ru="Бесплатно. Без регистрации. На кыргызском, русском и английском. Около часа в день." data-ky="Акысыз. Катталуунун кереги жок. Кыргыз, орус жана англис тилдеринде. Күнүнө болжол менен бир саат.">Free. No sign-up. In Kyrgyz, Russian and English. About an hour a day.</p>
     </div>
+  </div>
+  <div class="stats">
+    <div><b>28</b><span data-ru="профессий" data-ky="кесип">careers</span></div>
+    <div><b>5</b><span data-ru="дней в каждой неделе" data-ky="ар бир жумада күн">days in each week</span></div>
+    <div><b>3</b><span data-ru="языка" data-ky="тил">languages</span></div>
+    <div><b>7</b><span data-ru="минут на профтест" data-ky="мүнөттүк кесиптик тест">minute career test</span></div>
   </div>
   <div class="block rv">
     <div class="headrow"><h2 data-ru="С чего начать" data-ky="Баштоо үчүн жакшы кесиптер">Good places to start</h2><a href="#careers" class="more" data-ru="Все 28 профессий" data-ky="Бардык 28 кесип">All 28 careers</a></div>
@@ -637,6 +655,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="careers.js"></script>
 <script src="guidance.js"></script>
+<script src="insights.js"></script>
 <footer><div class="fwrap">
   <div><a class="logo" href="#top" style="font-size:22px"><b>S</b>Synapkor</a><p data-ru="Попробуйте работу, прежде чем её выбрать. Бесплатно для учеников. Сделано в Кыргызстане." data-ky="Тандаардан мурун жумушту сынап көрүңүз. Окуучулар үчүн акысыз. Кыргызстанда жасалган.">Try the job before you choose it. Free for students. Made in Kyrgyzstan.</p></div>
   <nav aria-label="Footer"><b data-ru="Ученикам" data-ky="Окуучуларга">Students</b><a href="#test" data-ru="Профтест" data-ky="Кесиптик тест">Career test</a><a href="#careers" data-ru="Профессии" data-ky="Кесиптер">Careers</a><a href="#me" class="melink" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</a></nav>
@@ -1106,6 +1125,14 @@ function mine(){
 }
 // ---------- saved careers, related careers, confidence, streaks, badges ----------
 const pcard=k=>`<a class="pc" href="#career/${k}"><img src="img/${C[k].img}.jpg" alt="" loading="lazy"><span><b>${esc(L(C[k].tab))}</b><small>${esc(L(C[k].co))}</small></span></a>`;
+function insightHtml(k){
+  const I=(window.INSIGHTS||{})[k];if(!I)return'';
+  const li=a=>`<ul>${a.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>`;
+  return `<h2>${t('The real job','Настоящая работа','Чыныгы жумуш')}</h2><p class="lead">${esc(L(I.day))}</p>
+  <div class="ins"><div><h4>${t("You'll probably like it if you enjoy","Вам, скорее всего, понравится, если вы любите","Сизге жагышы мүмкүн, эгер сиз жакшы көрсөңүз")}</h4>${li(I.like)}</div>
+  <div><h4>${t('The hard parts','Сложности','Кыйынчылыктары')}</h4>${li(I.hard)}</div>
+  <div class="go"><h4>${t('How to start now','С чего начать уже сейчас','Азыр эмнеден баштоо керек')}</h4>${li(I.start)}</div></div>`;
+}
 function relHtml(k){
   if(!G||!G.code[k])return'';const c=G.code[k];
   const same=order.filter(o=>o!==k&&G.code[o]&&G.code[o][0]===c[0]);
@@ -1215,6 +1242,7 @@ function careerPage(k){
       <h2>${t('Your five days','Ваши пять дней')}</h2>
       <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
       ${sk.length?`<h2>${t('Skills you practise','Навыки, которые вы тренируете')}</h2><div class="sk">${sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      ${insightHtml(k)}
       ${relHtml(k)}
     </div>
     <aside class="cpside"><img src="img/${c.img}.jpg" width="1200" height="896" alt="">${uniHtml(k)}</aside>
