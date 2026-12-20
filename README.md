@@ -2,7 +2,7 @@
 
 **Try the job before you choose it.** *Synapkor* means "try the job" in Kyrgyz.
 
-Synapkor is a free career-exploration site for school and university students. Students spend a five-day "first week" in a career: a manager at a made-up local company sends one task a day, gives feedback, and on Friday the student gets a certificate. The site is in **English and Russian**, set in **Kyrgyzstan**.
+Synapkor is a career-exploration site for school and university students. The career test and day 1 of every career are free; the rest of the week is Premium (see below). Students spend a five-day "first week" in a career: a manager at a made-up local company sends one task a day, gives feedback, and on Friday the student gets a certificate. The site is in **English and Russian**, set in **Kyrgyzstan**.
 
 **Synapkor** — бесплатный сайт, где школьники и студенты могут неделю «поработать» в профессии, прежде чем её выбрать. Английский и русский языки.
 
@@ -20,6 +20,18 @@ Synapkor is a free career-exploration site for school and university students. S
 | Hands-on and outdoors | Civil engineer, Tour guide, Cook, Event manager, Electrician, Agronomist |
 
 Each week has five kinds of task: multiple choice (including visual choices), putting steps in order, calculations, short written replies (with a model answer to compare against), and a live CSS editor for the web developer week.
+
+## Free and Premium
+
+- **Free:** the career test, day 1 of all 28 careers, and where to study.
+- **Premium:** days 2 to 5, AI feedback on written tasks, and the certificate.
+- There is no real payment yet. "Try Premium free" turns on a demo pass saved in the browser, so the full product can be shown in schools. The price is not decided.
+- To make everything free again, set `PREMIUM_ON=false` in `index.html`.
+
+## For teachers
+
+- **One-minute check-in:** after a student finishes any day of a career, its page asks whether the trial changed their study plans and whether they'd tell a friend.
+- **Class report (no server):** in My progress, each student copies a short code (starts with `SYN1.`) and sends it to the teacher. On the Schools page, the teacher pastes the codes and sees a table: careers tried, weeks finished, interest code, and how many said a trial changed their plans. Nothing is sent anywhere.
 
 ## Guidance
 
@@ -43,6 +55,7 @@ Then open http://localhost:8000. Progress is saved in the browser's `localStorag
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
+- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for 10 top careers
 - `guidance.js`: interests test questions, career-to-interest codes and the universities list
 - `img/`: one photo per career (AI-generated, documentary style)
 
