@@ -2,6 +2,36 @@
 // Texts are [English, Russian]. Kyrgyz falls back to Russian until a native speaker translates them.
 // Keep it general and true: no salaries or named employers, because those change and need a source.
 window.INSIGHTS={
+mobile:{
+ day:["A mobile developer builds app screens, connects them to data from a server, tests on different phones and fixes crashes that users report. New versions go to the app stores every few weeks.","Мобильный разработчик делает экраны приложения, подключает их к данным с сервера, тестирует на разных телефонах и исправляет сбои, о которых пишут пользователи. Новые версии выходят в магазины приложений раз в несколько недель."],
+ like:[["Apps you use every day","Приложения, которыми пользуетесь каждый день"],["Logic and small details","Логику и мелкие детали"],["Building things people can hold","Делать то, что люди держат в руках"]],
+ hard:[["Many phone models and screen sizes","Много моделей телефонов и размеров экрана"],["App store reviews can be harsh","Отзывы в магазине приложений бывают жёсткими"]],
+ start:[["Try a free course in Kotlin, Swift or Flutter","Пройдите бесплатный курс по Kotlin, Swift или Flutter"],["Make a tiny app: a timetable or a to-do list","Сделайте маленькое приложение: расписание или список дел"],["Ask friends to test it and write down every problem","Попросите друзей протестировать и запишите все проблемы"]]},
+cyber:{
+ day:["A security specialist watches alerts for strange activity, checks systems for weak spots, updates software and teaches staff not to fall for fake messages. When an attack happens, they act fast and calmly.","Специалист по безопасности следит за тревогами о подозрительной активности, ищет слабые места, обновляет программы и учит сотрудников не попадаться на фальшивые сообщения. При атаке действует быстро и спокойно."],
+ like:[["Puzzles and finding hidden problems","Головоломки и поиск скрытых проблем"],["How computers and networks work","Как устроены компьютеры и сети"],["Protecting people","Защищать людей"]],
+ hard:[["Attacks can happen at night or on holidays","Атаки бывают ночью и в праздники"],["You must follow the law and get permission before testing anything","Нужно соблюдать закон и получать разрешение перед любой проверкой"]],
+ start:[["Learn how networks work and some Linux","Разберитесь, как работают сети, и изучите основы Linux"],["Join legal training games like school CTF competitions","Участвуйте в законных тренировочных соревнованиях, например школьных CTF"],["Turn on two-step login for your family's accounts","Включите двухэтапный вход в аккаунтах семьи"]]},
+graphic:{
+ day:["A graphic designer gets a brief, sketches ideas, designs posters, logos and social media posts, then changes them after feedback. Deadlines are often short.","Графический дизайнер получает задание, делает наброски, создаёт афиши, логотипы и посты для соцсетей, а потом правит их по отзывам. Сроки часто короткие."],
+ like:[["Drawing, colours and fonts","Рисование, цвета и шрифты"],["Making things look good","Делать красиво"],["Seeing your work on the street or online","Видеть свою работу на улице или в сети"]],
+ hard:[["Clients change their minds","Клиенты меняют мнение"],["Lots of rounds of small edits","Много кругов мелких правок"]],
+ start:[["Design posters for school events","Делайте афиши для школьных мероприятий"],["Learn Figma or Canva, then try Illustrator","Освойте Figma или Canva, затем Illustrator"],["Keep your best work in one online portfolio","Собирайте лучшие работы в одно онлайн-портфолио"]]},
+journalist:{
+ day:["A journalist finds a story, calls and meets people, checks facts with more than one source, writes the piece and edits it with an editor before it goes out.","Журналист находит тему, звонит и встречается с людьми, проверяет факты по нескольким источникам, пишет материал и правит его с редактором перед публикацией."],
+ like:[["Asking questions","Задавать вопросы"],["Writing","Писать"],["Knowing what is happening first","Первым узнавать, что происходит"]],
+ hard:[["Tight deadlines","Жёсткие сроки"],["Checking every fact, even when you are sure","Проверять каждый факт, даже если уверены"]],
+ start:[["Write for your school newspaper or Telegram channel","Пишите для школьной газеты или Telegram-канала"],["Interview someone interesting in your town","Возьмите интервью у интересного человека в вашем городе"],["Practise checking a news story against two sources","Тренируйтесь проверять новость по двум источникам"]]},
+sales:{
+ day:["A sales manager calls and meets clients, learns what they need, explains the product, sends offers and follows up until a deal is closed. Results are counted every month.","Менеджер по продажам звонит и встречается с клиентами, узнаёт, что им нужно, рассказывает о продукте, отправляет предложения и доводит сделку до конца. Результаты считают каждый месяц."],
+ like:[["Talking with people","Общаться с людьми"],["Clear goals and competition","Понятные цели и соревнование"],["Persuading with good arguments","Убеждать хорошими аргументами"]],
+ hard:[["Hearing no many times","Часто слышать отказ"],["Monthly targets can be stressful","Месячные планы могут давить"]],
+ start:[["Sell at a school fair or help at a family business","Продавайте на школьной ярмарке или помогайте в семейном бизнесе"],["Practise explaining a product in one minute","Тренируйтесь объяснять продукт за одну минуту"],["Learn the basics of Excel for tracking clients","Изучите основы Excel для учёта клиентов"]]},
+electrician:{
+ day:["An electrician installs and repairs wiring, sockets and panels in homes and buildings, reads plans, tests circuits and follows strict safety rules every time.","Электрик монтирует и ремонтирует проводку, розетки и щиты в домах и зданиях, читает схемы, проверяет цепи и каждый раз соблюдает строгие правила безопасности."],
+ like:[["Working with your hands","Работать руками"],["Physics and figuring out how things work","Физику и разбираться, как всё устроено"],["Seeing the lights come on","Видеть, как загорается свет"]],
+ hard:[["Electricity is dangerous; mistakes can hurt people","Электричество опасно, ошибки могут навредить людям"],["Work in cold, heights and tight spaces","Работа на холоде, на высоте и в тесноте"]],
+ start:[["Get strong in school physics","Подтяните школьную физику"],["Look at technical colleges and lyceums for electrical training","Узнайте о технических колледжах и лицеях с обучением электриков"],["Never touch live wiring without a trained adult","Никогда не трогайте проводку под напряжением без обученного взрослого"]]},
 design:{
  day:["A product designer talks to users, sketches screens, builds clickable mock-ups in tools like Figma, and tests them with real people. Then they change the design and work with developers to build it.","Продуктовый дизайнер общается с пользователями, рисует экраны, делает кликабельные макеты в Figma и тестирует их на людях. Потом дорабатывает дизайн и помогает разработчикам его сделать."],
  like:[["Noticing what makes an app easy or annoying","Замечать, что делает приложение удобным или раздражающим"],["Drawing and arranging things neatly","Рисовать и аккуратно раскладывать элементы"],["Listening to people","Слушать людей"]],

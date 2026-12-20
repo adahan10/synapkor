@@ -502,6 +502,17 @@ nav .links.haspill a[aria-current=page]{background:transparent}
 .ins .go{grid-column:1/-1;background:var(--ink);color:var(--bg)}
 .ins h4{margin:0 0 6px;font-size:16px}.ins ul{margin:0;padding-left:20px;line-height:1.65}
 @media(max-width:700px){.ins{grid-template-columns:1fr}}
+/* quick pick + show what you did */
+.qp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.qp{grid-template-columns:1fr}}
+.qpcard{position:relative;aspect-ratio:3/4;border-radius:26px;overflow:hidden;background:#222;color:#fff}
+.qpcard img{width:100%;height:100%;object-fit:cover}
+.qpcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000c)}
+.qpcard span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}.qpcard b{display:block;font:700 24px var(--head)}
+.qpbtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.qpcount{color:var(--mute);font-size:14px}
+.cvbox{margin-top:28px;padding:20px 22px;border-radius:22px;background:var(--soft)}
+.cvbox blockquote{margin:8px 0 12px;padding:12px 14px;border-radius:14px;background:var(--card);font-size:15px}
 /* check-in + class report */
 .checkin{margin-top:28px;padding:20px 22px;border-radius:22px;background:var(--soft)}
 .checkin p{margin:0 0 8px}.checkin .joy{margin-bottom:14px}
@@ -566,6 +577,11 @@ nav .links.haspill a[aria-current=page]{background:transparent}
     <div><b>5</b><span data-ru="дней в каждой неделе" data-ky="ар бир жумада күн">days in each week</span></div>
     <div><b>3</b><span data-ru="языка" data-ky="тил">languages</span></div>
     <div><b>7</b><span data-ru="минут на профтест" data-ky="мүнөттүк кесиптик тест">minute career test</span></div>
+  </div>
+  <div class="block rv">
+    <h2 data-ru="Быстрый выбор" data-ky="Тез тандоо">Quick pick</h2>
+    <p class="lead" data-ru="Смотрите профессии по одной и отмечайте интересные. Они сохранятся в ваш список." data-ky="Кесиптерди бирден карап, кызыктууларын белгилеңиз. Алар тизмеңизге сакталат.">See careers one at a time and mark the ones you like. They go to your saved list.</p>
+    <div class="qp" id="qp"></div>
   </div>
   <div class="block rv">
     <div class="headrow"><h2 data-ru="С чего начать" data-ky="Баштоо үчүн жакшы кесиптер">Good places to start</h2><a href="#careers" class="more" data-ru="Все 28 профессий" data-ky="Бардык 28 кесип">All 28 careers</a></div>
@@ -1219,6 +1235,29 @@ function classReport(){const box=document.getElementById('classout');const rows=
   const chg=rows.filter(r=>Object.values(r.c||{}).some(v=>v[2]===1||v[2]===2)).length,rec=rows.filter(r=>r.rec===1).length;
   box.innerHTML=`<table><thead><tr><th>${t('Student','Ученик','Окуучу')}</th><th>${t('Careers tried','Профессий','Кесиптер')}</th><th>${t('Weeks finished','Недель пройдено','Бүткөн жумалар')}</th><th>${t('Interest code','Код интересов','Кызыкчылык коду')}</th><th>${t('Plans changed','Планы изменились','Пландар өзгөрдү')}</th></tr></thead><tbody>${rows.map(r=>{const v=Object.entries(r.c||{});return `<tr><td>${esc(r.n||'—')}</td><td>${v.map(([k])=>C[k]?esc(L(C[k].tab)):'').filter(Boolean).join(', ')||'—'}</td><td>${v.filter(([,x])=>x[0]===5).length}</td><td>${esc(r.r||'—')}</td><td>${v.some(([,x])=>x[2]===1||x[2]===2)?t('Yes','Да','Ооба'):'—'}</td></tr>`}).join('')}</tbody></table>
   <p class="sum">${t(`${rows.length} students · ${chg} say a trial changed their study plans · ${rec} would tell a friend`,`Учеников: ${rows.length} · у ${chg} проба изменила планы · ${rec} посоветуют другу`,`Окуучулар: ${rows.length} · ${chg} окуучунун пландары өзгөрдү · ${rec} досуна сунуштайт`)}</p>`}
+// ---------- quick pick: one career at a time, keep the ones you like ----------
+let qpI=0;
+function qpRender(){const box=document.getElementById('qp');if(!box)return;const seen=st.qp||{};
+  const left=order.filter(k=>C[k]&&!(k in seen));const liked=order.filter(k=>seen[k]===1);
+  if(!left.length){box.innerHTML=`<div><h3>${t("You've seen every career","Вы посмотрели все профессии","Бардык кесиптерди көрдүңүз")}</h3><p>${t('You liked','Вам понравились','Сизге жакты')}: ${liked.map(k=>`<a href="#career/${k}">${esc(L(C[k].tab))}</a>`).join(', ')||'—'}</p><button type="button" class="btn alt" data-qp="reset">${t('Start again','Начать заново','Кайра баштоо')}</button></div>`;return}
+  const k=left[qpI%left.length],c=C[k];
+  box.innerHTML=`<div class="qpcard"><img src="img/${c.img}.jpg" alt=""><span><b>${esc(L(c.tab))}</b><small>${esc(L(c.co))} · ${esc(L(c.about))}</small></span></div>
+  <div><p class="lead" style="margin-top:0">${t('Would you like to try this job?','Хотели бы попробовать эту работу?','Бул жумушту сынап көргүңүз келеби?')}</p>
+  <div class="qpbtns"><button type="button" class="btn alt" data-qp="0">${t('Not for me','Не моё','Мага эмес')}</button><button type="button" data-qp="1">♥ ${t('Interested','Интересно','Кызыктуу')}</button><a class="btn alt" href="#career/${k}">${t('Open','Открыть','Ачуу')}</a></div>
+  <p class="qpcount">${t(`${order.length-left.length} of ${order.length} seen · ${liked.length} liked, saved to your list`,`Просмотрено ${order.length-left.length} из ${order.length} · понравилось ${liked.length}, сохранены в ваш список`,`${order.length} кесиптен ${order.length-left.length} көрүлдү · ${liked.length} жакты, тизмеңизге сакталды`)}</p></div>`;
+  box.dataset.k=k}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qp]');if(!b)return;const box=document.getElementById('qp');
+  if(b.dataset.qp==='reset'){st.qp={};save();qpRender();return}
+  const k=box.dataset.k,v=+b.dataset.qp;st.qp=st.qp||{};st.qp[k]=v;
+  if(v===1){st.fav=st.fav||[];if(!st.fav.includes(k))st.fav.push(k)}save();qpRender();cards()});
+// ---------- show what you did: lines for a CV, a university application and an interview ----------
+function cvHtml(k){const P=prog(k),c=C[k],n=P.done.length,sk=skills(k).slice(0,3).join(', ');
+  const cv=t(`Completed ${n} of 5 days of the Synapkor ${L(c.role).toLowerCase()} career trial (${new Date().getFullYear()}), a free online work simulation${sk?`; practised ${sk}`:''}.`,`Прошёл(а) ${n} из 5 дней пробной недели Synapkor по профессии «${L(c.role)}» (${new Date().getFullYear()}), бесплатная онлайн-симуляция работы${sk?`; навыки: ${sk}`:''}.`);
+  const talk=t(`To check if ${L(c.tab).toLowerCase()} suits me, I tried a week of real tasks on Synapkor. One task was "${L(c.days[0].h||c.days[0].t)}".`,`Чтобы понять, подходит ли мне профессия «${L(c.tab)}», я неделю выполнял(а) реальные задания на Synapkor. Одно из заданий: «${L(c.days[0].h||c.days[0].t)}».`);
+  return `<div class="cvbox"><h4 style="margin:0 0 6px">${t('Show what you did','Покажите, что вы сделали','Эмне кылганыңызды көрсөтүңүз')}</h4>
+  <p class="small" style="margin:0">${t('For your CV, under activities (not work experience):','Для резюме, в разделе «Активности» (не «Опыт работы»):','Резюме үчүн, «Иш-аракеттер» бөлүмүнө (иш тажрыйбасы эмес):')}</p><blockquote>${esc(cv)}</blockquote>
+  <p class="small" style="margin:0">${t('For an interview or a university essay:','Для собеседования или эссе в вуз:','Маек же ЖОЖго эссе үчүн:')}</p><blockquote>${esc(talk)}</blockquote>
+  <p class="small" style="margin:0">${t('It was a trial on a made-up company, so call it a simulation, not a job.','Это была проба в вымышленной компании, поэтому называйте её симуляцией, а не работой.','Бул ойдон чыгарылган компаниядагы сыноо болчу, ошондуктан аны жумуш эмес, симуляция деп атаңыз.')}</p></div>`}
 function relHtml(k){
   if(!G||!G.code[k])return'';const c=G.code[k];
   const same=order.filter(o=>o!==k&&G.code[o]&&G.code[o][0]===c[0]);
@@ -1328,7 +1367,7 @@ function careerPage(k){
       ${n===0?confBox(P.conf0,'cv0',t('Before you start: how sure are you that this job fits you?','Перед началом: насколько вы уверены, что эта работа вам подходит?','Баштоодон мурун: бул жумуш сизге туура келерине канчалык ишенесиз?')):''}
       <h2>${t('Your five days','Ваши пять дней')}</h2>
       <ol class="days">${c.days.map((d,i)=>`<li class="${P.done.includes(i)?'done':''}"><span>${esc(L(d.t))}${locked(i)?LOCK:''}</span>${d.h?`<small>${esc(L(d.h))}</small>`:''}</li>`).join('')}</ol>
-      ${n?checkHtml(k):''}
+      ${n?checkHtml(k):''}${n?cvHtml(k):''}
       ${sk.length?`<h2>${t('Skills you practise','Навыки, которые вы тренируете')}</h2><div class="sk">${sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
       ${insightHtml(k)}
       ${relHtml(k)}
@@ -1337,7 +1376,7 @@ function careerPage(k){
   </div>`;
 }
 function homeRender(){
-  premState();
+  premState();qpRender();
   const c=C.web,d=c.days[1],P=prog('web');
   const box=document.getElementById('demo');if(!box)return;
   box.innerHTML=`<div class="dtop"><span>${esc(L(c.co))}</span><span>${t('Web developer · Day 2 of 5','Веб-разработчик · День 2 из 5','Веб-иштеп чыгуучу · 5 күндүн 2-күнү')}</span></div>

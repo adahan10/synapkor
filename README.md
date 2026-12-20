@@ -28,6 +28,11 @@ Each week has five kinds of task: multiple choice (including visual choices), pu
 - There is no real payment yet. "Try Premium free" turns on a demo pass saved in the browser, so the full product can be shown in schools. The price is not decided.
 - To make everything free again, set `PREMIUM_ON=false` in `index.html`.
 
+## Discovery and proof
+
+- **Quick pick** on the home page: one career at a time, "Not for me" or "Interested". Liked careers go to the saved list.
+- **Show what you did** on each career page after a day is done: a CV line (under activities, not work experience) and an interview or university-essay sentence, the way Forage offers a resume snippet and talking points.
+
 ## For teachers
 
 - **One-minute check-in:** after a student finishes any day of a career, its page asks whether the trial changed their study plans and whether they'd tell a friend.
@@ -55,7 +60,7 @@ Then open http://localhost:8000. Progress is saved in the browser's `localStorag
 
 - `index.html`: the page, styles, the five original careers and the trial engine
 - `careers.js`: the other 23 careers, plus levels, skills and model answers (`EXTRA`)
-- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for 10 top careers
+- `insights.js`: "The real job" panel (a normal day, who it suits, the hard parts, how to start) for 16 careers
 - `guidance.js`: interests test questions, career-to-interest codes and the universities list
 - `img/`: one photo per career (AI-generated, documentary style)
 
