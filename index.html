@@ -405,6 +405,43 @@ main{display:block;outline:0}
 summary{font-size:18px;font-weight:600}summary::after{color:var(--ink)}
 footer{display:block;border-top:1px solid var(--line);padding:48px max(5vw,16px) 28px;color:var(--mute);font-size:15px}
 /* new features */
+
+/* office */
+.view[data-view=office]{padding-top:clamp(20px,3vw,36px)}
+.owrap{max-width:1400px;margin:0 auto}
+.otop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.olive{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--soft);margin:0 0 6px}
+.olive i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:olive 1.8s infinite}
+@keyframes olive{70%{box-shadow:0 0 0 8px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+.o3d{position:relative;height:min(74vh,720px);min-height:420px;border-radius:28px;overflow:hidden;background:var(--soft);margin-top:18px;touch-action:none;cursor:grab;user-select:none}
+.o3d canvas{display:block}
+.olabels{position:absolute;inset:0;pointer-events:none}
+.olab{position:absolute;left:0;top:0;max-width:240px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px #0002;font-size:13px;line-height:1.35}
+.ozone{position:absolute;left:0;top:0;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 14px #0001;transition:opacity .3s;white-space:nowrap}
+.olab b{display:block}.olab span{color:var(--mute)}
+.opanel{position:absolute;top:14px;right:14px;bottom:14px;width:min(360px,calc(100% - 28px));overflow:auto;padding:20px;border-radius:22px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px #0003;cursor:auto;animation:opin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes opin{from{opacity:0;transform:translateX(24px)}}
+.oclose{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink)}
+.ohead{display:flex;gap:12px;align-items:center;margin-right:40px}.ohead h3{margin:0;font-size:20px}.ohead p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.oav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.onow{margin-top:16px;padding:14px;border-radius:16px;background:var(--soft)}.onow small{color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:11px}.onow p{margin:6px 0 0;font-weight:600}
+.onow.wait{background:color-mix(in srgb,#f59e0b 16%,var(--bg))}
+.oscr{width:100%;height:auto;border-radius:12px;margin-top:12px;background:#0f1115}
+.opanel h4{margin:16px 0 6px;font-size:14px}
+.olog{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:14px}.olog li{display:flex;justify-content:space-between;gap:10px}.olog time{color:var(--mute);white-space:nowrap;font-size:12px}
+.opanel .btn{width:100%;justify-content:center}
+.oreset{position:absolute;left:14px;top:14px;opacity:0;pointer-events:none;background:var(--bg)}
+.o3d.focus .oreset{opacity:1;pointer-events:auto}
+.ohint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.o3d.focus .ohint{opacity:0}
+.o3d.flat{height:auto;min-height:0;background:transparent;cursor:auto}.o3d.flat .ohint,.o3d.flat .oreset{display:none}.o3d.flat .opanel{position:relative;inset:auto;width:auto;animation:none}
+.ostrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ostrip button{display:grid;grid-template-columns:12px 1fr;column-gap:8px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600;min-height:52px}
+.ostrip button i{grid-row:span 2;width:10px;height:10px;border-radius:50%}
+.ostrip button small{color:var(--mute);font-weight:400;font-size:12px}
+.ostrip button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ostrip button[aria-pressed=true] small{color:var(--bg);opacity:.75}
+@media(max-width:700px){.opanel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:58%}.o3d{height:70vh;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.olive i,.opanel{animation:none}}
 /* small animations */
 .btn,button{transition-property:transform,background-color,color,box-shadow,opacity;transition-duration:.35s;transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
 .btn:active,button:active{transform:scale(.94);transition-duration:.08s}
@@ -462,6 +499,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <div class="links" id="navlinks">
     <a href="#careers" data-v="careers" data-ru="Профессии" data-ky="Кесиптер">Careers</a>
     <a href="#test" data-v="test" data-ru="Профтест" data-ky="Кесиптик тест">Career test</a>
+    <a href="#office" data-v="office" data-ru="Офис" data-ky="Кеңсе">Office</a>
     <a href="#me" data-v="me" class="melink" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</a>
     <a href="#schools" data-v="schools" data-ru="Школам и компаниям" data-ky="Мектептерге жана компанияларга">Schools and companies</a>
   </div>
@@ -482,6 +520,7 @@ nav .links.haspill a[aria-current=page]{background:transparent}
       <p class="lead" data-ru="Выберите одну из 28 профессий — от программиста и врача до юриста, учителя и гида. Руководитель присылает задания, проверяет вашу работу и честно говорит, как всё прошло." data-ky="Программисттен жана дарыгерден тартып юристке, мугалимге жана гидге чейин 28 кесиптин бирин тандаңыз. Жетекчи сизге тапшырма жөнөтүп, ишиңизди текшерип, кандай болгонун ачык айтат.">Pick one of 28 careers, from programmer and doctor to lawyer, teacher and tour guide. A manager sends you tasks, reviews your work and tells you honestly how it went.</p>
       <div class="cta">
         <a class="btn" href="#careers" data-ru="Выбрать профессию" data-ky="Кесип тандоо">Pick a career</a>
+        <a class="btn alt" href="#office" data-ru="Заглянуть в офис" data-ky="Кеңсени көрүү">See the office</a>
         <a class="btn alt" href="#test" data-ru="Не знаю, что выбрать: пройти тест" data-ky="Азырынча билбейсизби? Тест тапшырыңыз">Not sure yet? Take the test</a>
       </div>
       <p class="small" data-ru="Бесплатно. Без регистрации. На кыргызском, русском и английском. Около часа в день." data-ky="Акысыз. Катталуунун кереги жок. Кыргыз, орус жана англис тилдеринде. Күнүнө болжол менен бир саат.">Free. No sign-up. In Kyrgyz, Russian and English. About an hour a day.</p>
@@ -551,6 +590,17 @@ nav .links.haspill a[aria-current=page]{background:transparent}
   <div id="quiz"></div>
 </div></section>
 
+<section class="view" data-view="office" id="office" hidden><div class="owrap">
+  <div class="otop"><div><h1 class="ph" data-ru="Офис Synapkor" data-ky="Synapkor кеңсеси">The Synapkor office</h1>
+  <p class="lead" data-ru="Здесь работают все руководители и помощники Synapkor. Нажмите на человека, чтобы приблизиться и увидеть, что он делает." data-ky="Бул жерде Synapkorдун бардык жетекчилери жана жардамчылары иштешет. Эмне кылып жатканын көрүү үчүн адамды басыңыз.">Every Synapkor manager and helper works here. Tap a person to zoom in and see what they are doing.</p></div>
+  <p class="olive"><i></i><span id="ocount"></span></p></div>
+  <div class="o3d" id="office3d"><div class="olabels" id="olabels" aria-hidden="true"></div>
+    <aside class="opanel" id="opanel" hidden aria-live="polite"></aside>
+    <button type="button" class="btn alt oreset" id="oreset" data-ru="Весь офис" data-ky="Бүт кеңсе">Whole office</button>
+    <p class="ohint" data-ru="Тяните, чтобы повернуть. Колесо или два пальца, чтобы приблизить." data-ky="Буруу үчүн сүйрөңүз. Жакындатуу үчүн дөңгөлөк же эки манжа.">Drag to turn. Scroll or pinch to zoom.</p></div>
+  <h2 class="mh" data-ru="Все в офисе" data-ky="Кеңседегилердин баары">Everyone in the office</h2>
+  <div class="ostrip" id="ostrip" role="group" aria-label="People in the office"></div>
+</div></section>
 <section class="view" data-view="me" id="me" hidden><div class="wrap">
   <h1 class="ph" data-ru="Мой прогресс" data-ky="Менин прогрессим">My progress</h1>
   <p class="lead" data-ru="Все ваши недели, сертификаты и результат теста в одном месте. Сравните профессии, которые вы попробовали." data-ky="Бардык жумаларыңыз, сертификаттарыңыз жана тест жыйынтыгыңыз бир жерде. Сынап көргөн кесиптериңизди салыштырыңыз.">All your weeks, certificates and test result in one place. Compare the careers you've tried.</p>
@@ -677,7 +727,7 @@ const KY={
 'Career test': 'Кесиптик тест',
 'My progress': 'Менин прогрессим',
 'Schools and companies': 'Мектептерге жана компанияларга',
-'Trial week': 'Сынамык жума',
+'Trial week': 'Сынамык жума','The Synapkor office':'Synapkor кеңсеси',
 'Synapkor: try the job before you choose it': 'Synapkor: тандаардан мурун жумушту сынап көрүңүз',
 'Draft, not yet reviewed by medical professionals': 'Долбоор, медиктер азырынча текшере элек'};
 // three languages: Kyrgyz falls back to Russian where no translation exists yet
@@ -1180,8 +1230,8 @@ function homeRender(){
   const pick=['web','guide','doctor','chef','analyst','teacher','architect','lawyer'].filter(k=>C[k]);
   document.getElementById('feat').innerHTML=pick.map(k=>`<a class="pc" href="#career/${k}"><img src="img/${C[k].img}.jpg" alt="" loading="lazy"><span><b>${esc(L(C[k].tab))}</b><small>${esc(L(C[k].co))}</small></span></a>`).join('');
 }
-const TITLE={home:['Synapkor: try the job before you choose it','Synapkor: попробуйте работу, прежде чем выбрать'],careers:['Careers','Профессии'],test:['Career test','Профтест'],me:['My progress','Мой прогресс'],schools:['Schools and companies','Школам и компаниям'],work:['Trial week','Пробная неделя']};
-let curV='home',curK='',curPrev='';const DEPTH={home:0,careers:1,test:1,me:1,schools:1,career:2,work:3};
+const TITLE={home:['Synapkor: try the job before you choose it','Synapkor: попробуйте работу, прежде чем выбрать'],careers:['Careers','Профессии'],test:['Career test','Профтест'],me:['My progress','Мой прогресс'],schools:['Schools and companies','Школам и компаниям'],work:['Trial week','Пробная неделя'],office:['The Synapkor office','Офис Synapkor']};
+let curV='home',curK='',curPrev='';const DEPTH={home:0,careers:1,test:1,office:1,me:1,schools:1,career:2,work:3};
 function route(soft){
   const h=decodeURIComponent(location.hash.slice(1));let [v,k]=h.split('/');
   if(!v||v==='top')v='home';if(v==='faq')v='schools';if(v==='trial')v='work';
@@ -1290,9 +1340,12 @@ function stressBall(){
   addEventListener('hashchange',()=>setTimeout(wake,30));document.addEventListener('visibilitychange',wake);
   requestAnimationFrame(frame);
 }
+// shared with office.js
+window.SYN={C,order,st,t,L,scores,fit,CATS,isDark,esc};
 stressBall();
 
 }
 </script>
+<script src="office.js"></script>
 </body>
 </html>
